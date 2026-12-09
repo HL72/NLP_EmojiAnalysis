@@ -1,0 +1,121 @@
+case_id,text_id,dataset,source_platform,gold,condition,emoji,input_text
+case_001,te_pos_01,tweeteval,tweeteval,positive,original,,Appreciating Bob Dylan right now. I love my dad haha
+case_002,te_pos_01,tweeteval,tweeteval,positive,consistent,😄,Appreciating Bob Dylan right now. I love my dad haha 😄
+case_003,te_pos_01,tweeteval,tweeteval,positive,conflicting,😠,Appreciating Bob Dylan right now. I love my dad haha 😠
+case_004,te_pos_02,tweeteval,tweeteval,positive,original,,Microsoft joins the Linux Foundation | Really glad to see this. Hopefully it bodes well for Window's future
+case_005,te_pos_02,tweeteval,tweeteval,positive,consistent,😄,Microsoft joins the Linux Foundation | Really glad to see this. Hopefully it bodes well for Window's future 😄
+case_006,te_pos_02,tweeteval,tweeteval,positive,conflicting,😠,Microsoft joins the Linux Foundation | Really glad to see this. Hopefully it bodes well for Window's future 😠
+case_007,te_pos_03,tweeteval,tweeteval,positive,original,,IVE ONLY SEEN FIVE MINS OF DAVID BLAINE AND MAN THIS GUY IS WICKED CRAZY COOL
+case_008,te_pos_03,tweeteval,tweeteval,positive,consistent,😄,IVE ONLY SEEN FIVE MINS OF DAVID BLAINE AND MAN THIS GUY IS WICKED CRAZY COOL 😄
+case_009,te_pos_03,tweeteval,tweeteval,positive,conflicting,😠,IVE ONLY SEEN FIVE MINS OF DAVID BLAINE AND MAN THIS GUY IS WICKED CRAZY COOL 😠
+case_010,te_pos_04,tweeteval,tweeteval,positive,original,,I know Cristiano Ronaldo will win the award. He has all it takes
+case_011,te_pos_04,tweeteval,tweeteval,positive,consistent,😄,I know Cristiano Ronaldo will win the award. He has all it takes 😄
+case_012,te_pos_04,tweeteval,tweeteval,positive,conflicting,😠,I know Cristiano Ronaldo will win the award. He has all it takes 😠
+case_013,te_pos_05,tweeteval,tweeteval,positive,original,,Here's a Leonard Cohen song that I like a lot
+case_014,te_pos_05,tweeteval,tweeteval,positive,consistent,😄,Here's a Leonard Cohen song that I like a lot 😄
+case_015,te_pos_05,tweeteval,tweeteval,positive,conflicting,😠,Here's a Leonard Cohen song that I like a lot 😠
+case_016,te_pos_06,tweeteval,tweeteval,positive,original,,Spurs are off to their second best start in franchise history without Tim Duncan. Not missing a beat without Duncan.
+case_017,te_pos_06,tweeteval,tweeteval,positive,consistent,😄,Spurs are off to their second best start in franchise history without Tim Duncan. Not missing a beat without Duncan. 😄
+case_018,te_pos_06,tweeteval,tweeteval,positive,conflicting,😠,Spurs are off to their second best start in franchise history without Tim Duncan. Not missing a beat without Duncan. 😠
+case_019,te_pos_07,tweeteval,tweeteval,positive,original,,seriously though zac efron in hairspray is the reason my life is great
+case_020,te_pos_07,tweeteval,tweeteval,positive,consistent,😄,seriously though zac efron in hairspray is the reason my life is great 😄
+case_021,te_pos_07,tweeteval,tweeteval,positive,conflicting,😠,seriously though zac efron in hairspray is the reason my life is great 😠
+case_022,te_pos_08,tweeteval,tweeteval,positive,original,,Check out this very nice product
+case_023,te_pos_08,tweeteval,tweeteval,positive,consistent,😄,Check out this very nice product 😄
+case_024,te_pos_08,tweeteval,tweeteval,positive,conflicting,😠,Check out this very nice product 😠
+case_025,te_pos_09,tweeteval,tweeteval,positive,original,,"I'm thankful for my family,my friends,basketball, red hair dye, and Grayson Allen."
+case_026,te_pos_09,tweeteval,tweeteval,positive,consistent,😄,"I'm thankful for my family,my friends,basketball, red hair dye, and Grayson Allen. 😄"
+case_027,te_pos_09,tweeteval,tweeteval,positive,conflicting,😠,"I'm thankful for my family,my friends,basketball, red hair dye, and Grayson Allen. 😠"
+case_028,te_pos_10,tweeteval,tweeteval,positive,original,,30 Min into the Westworld-Finale and I’m already like Holy Shit!
+case_029,te_pos_10,tweeteval,tweeteval,positive,consistent,😄,30 Min into the Westworld-Finale and I’m already like Holy Shit! 😄
+case_030,te_pos_10,tweeteval,tweeteval,positive,conflicting,😠,30 Min into the Westworld-Finale and I’m already like Holy Shit! 😠
+case_031,te_neg_01,tweeteval,tweeteval,negative,original,,No one's disputing the impact of the Comey letter & coverage. But the voting irregularities are stark. Audit needed!
+case_032,te_neg_01,tweeteval,tweeteval,negative,consistent,😠,No one's disputing the impact of the Comey letter & coverage. But the voting irregularities are stark. Audit needed! 😠
+case_033,te_neg_01,tweeteval,tweeteval,negative,conflicting,😄,No one's disputing the impact of the Comey letter & coverage. But the voting irregularities are stark. Audit needed! 😄
+case_034,te_neg_02,tweeteval,tweeteval,negative,original,,Ughhhhhh. The RNC is the decider here.
+case_035,te_neg_02,tweeteval,tweeteval,negative,consistent,😠,Ughhhhhh. The RNC is the decider here. 😠
+case_036,te_neg_02,tweeteval,tweeteval,negative,conflicting,😄,Ughhhhhh. The RNC is the decider here. 😄
+case_037,te_neg_03,tweeteval,tweeteval,negative,original,,I only ate once yesterday and was full until i went to sleep. I suck at thanksgiving.
+case_038,te_neg_03,tweeteval,tweeteval,negative,consistent,😠,I only ate once yesterday and was full until i went to sleep. I suck at thanksgiving. 😠
+case_039,te_neg_03,tweeteval,tweeteval,negative,conflicting,😄,I only ate once yesterday and was full until i went to sleep. I suck at thanksgiving. 😄
+case_040,te_neg_04,tweeteval,tweeteval,negative,original,,There's a lot of gun control and violence going on here in the United States. Why isn't nothing been done about this.
+case_041,te_neg_04,tweeteval,tweeteval,negative,consistent,😠,There's a lot of gun control and violence going on here in the United States. Why isn't nothing been done about this. 😠
+case_042,te_neg_04,tweeteval,tweeteval,negative,conflicting,😄,There's a lot of gun control and violence going on here in the United States. Why isn't nothing been done about this. 😄
+case_043,te_neg_05,tweeteval,tweeteval,negative,original,,What will it take for them to stop this madness?
+case_044,te_neg_05,tweeteval,tweeteval,negative,consistent,😠,What will it take for them to stop this madness? 😠
+case_045,te_neg_05,tweeteval,tweeteval,negative,conflicting,😄,What will it take for them to stop this madness? 😄
+case_046,te_neg_06,tweeteval,tweeteval,negative,original,,"Mike Pence is a creationist idiot who supports gay conversion therapy but not evolution or abortion, religion has no place in 2016 politics"
+case_047,te_neg_06,tweeteval,tweeteval,negative,consistent,😠,"Mike Pence is a creationist idiot who supports gay conversion therapy but not evolution or abortion, religion has no place in 2016 politics 😠"
+case_048,te_neg_06,tweeteval,tweeteval,negative,conflicting,😄,"Mike Pence is a creationist idiot who supports gay conversion therapy but not evolution or abortion, religion has no place in 2016 politics 😄"
+case_049,te_neg_07,tweeteval,tweeteval,negative,original,,Good. I used Ivy League lawyers for biz litigation. Never again. They suck.
+case_050,te_neg_07,tweeteval,tweeteval,negative,consistent,😠,Good. I used Ivy League lawyers for biz litigation. Never again. They suck. 😠
+case_051,te_neg_07,tweeteval,tweeteval,negative,conflicting,😄,Good. I used Ivy League lawyers for biz litigation. Never again. They suck. 😄
+case_052,te_neg_08,tweeteval,tweeteval,negative,original,,"WTF? Big cats should be in the wild, not at the feet of disillusioned crackpots such as the Pope"
+case_053,te_neg_08,tweeteval,tweeteval,negative,consistent,😠,"WTF? Big cats should be in the wild, not at the feet of disillusioned crackpots such as the Pope 😠"
+case_054,te_neg_08,tweeteval,tweeteval,negative,conflicting,😄,"WTF? Big cats should be in the wild, not at the feet of disillusioned crackpots such as the Pope 😄"
+case_055,te_neg_09,tweeteval,tweeteval,negative,original,,"Vegetarianism, politics, religion, pro life or pro choice... it's all opinion. Shut up and let people believe what they want to believe"
+case_056,te_neg_09,tweeteval,tweeteval,negative,consistent,😠,"Vegetarianism, politics, religion, pro life or pro choice... it's all opinion. Shut up and let people believe what they want to believe 😠"
+case_057,te_neg_09,tweeteval,tweeteval,negative,conflicting,😄,"Vegetarianism, politics, religion, pro life or pro choice... it's all opinion. Shut up and let people believe what they want to believe 😄"
+case_058,te_neg_10,tweeteval,tweeteval,negative,original,,I'm doing a speech on animal testing and it is so fucking horrible oh my god
+case_059,te_neg_10,tweeteval,tweeteval,negative,consistent,😠,I'm doing a speech on animal testing and it is so fucking horrible oh my god 😠
+case_060,te_neg_10,tweeteval,tweeteval,negative,conflicting,😄,I'm doing a speech on animal testing and it is so fucking horrible oh my god 😄
+case_061,rw_pos_01,realworld,bluesky,positive,original,,Man... Dragon Ball Z is really cool.
+case_062,rw_pos_01,realworld,bluesky,positive,consistent,😄,Man... Dragon Ball Z is really cool. 😄
+case_063,rw_pos_01,realworld,bluesky,positive,conflicting,😠,Man... Dragon Ball Z is really cool. 😠
+case_064,rw_pos_02,realworld,bluesky,positive,original,,Calling Amy Rose “Strawberry Thor” is brilliant & Shadow might be my favorite out of the whole crew after watching that trailer.
+case_065,rw_pos_02,realworld,bluesky,positive,consistent,😄,Calling Amy Rose “Strawberry Thor” is brilliant & Shadow might be my favorite out of the whole crew after watching that trailer. 😄
+case_066,rw_pos_02,realworld,bluesky,positive,conflicting,😠,Calling Amy Rose “Strawberry Thor” is brilliant & Shadow might be my favorite out of the whole crew after watching that trailer. 😠
+case_067,rw_pos_03,realworld,bluesky,positive,original,,Congratulations to former Braves great Dusty Baker and Bruce Bochy on their election to the Baseball Hall of Fame!
+case_068,rw_pos_03,realworld,bluesky,positive,consistent,😄,Congratulations to former Braves great Dusty Baker and Bruce Bochy on their election to the Baseball Hall of Fame! 😄
+case_069,rw_pos_03,realworld,bluesky,positive,conflicting,😠,Congratulations to former Braves great Dusty Baker and Bruce Bochy on their election to the Baseball Hall of Fame! 😠
+case_070,rw_pos_04,realworld,bluesky,positive,original,,I'm absolutely loving Inkubus on dragula this season
+case_071,rw_pos_04,realworld,bluesky,positive,consistent,😄,I'm absolutely loving Inkubus on dragula this season 😄
+case_072,rw_pos_04,realworld,bluesky,positive,conflicting,😠,I'm absolutely loving Inkubus on dragula this season 😠
+case_073,rw_pos_05,realworld,bluesky,positive,original,,"It’s a hell of a time to be a Godzilla fan, we are feasting right now"
+case_074,rw_pos_05,realworld,bluesky,positive,consistent,😄,"It’s a hell of a time to be a Godzilla fan, we are feasting right now 😄"
+case_075,rw_pos_05,realworld,bluesky,positive,conflicting,😠,"It’s a hell of a time to be a Godzilla fan, we are feasting right now 😠"
+case_076,rw_pos_06,realworld,bluesky,positive,original,,"I have hit “put on Patti, Luther, or Kem” stage of life for Christmas music, and honestly it’s very peaceful over here lolol"
+case_077,rw_pos_06,realworld,bluesky,positive,consistent,😄,"I have hit “put on Patti, Luther, or Kem” stage of life for Christmas music, and honestly it’s very peaceful over here lolol 😄"
+case_078,rw_pos_06,realworld,bluesky,positive,conflicting,😠,"I have hit “put on Patti, Luther, or Kem” stage of life for Christmas music, and honestly it’s very peaceful over here lolol 😠"
+case_079,rw_pos_07,realworld,bluesky,positive,original,,The new comics out this week are good.
+case_080,rw_pos_07,realworld,bluesky,positive,consistent,😄,The new comics out this week are good. 😄
+case_081,rw_pos_07,realworld,bluesky,positive,conflicting,😠,The new comics out this week are good. 😠
+case_082,rw_pos_08,realworld,bluesky,positive,original,,"Well done Andy Burnham! The EU reset bill has passed on its second reading - with 397 votes in favour, to just 116 in opposition."
+case_083,rw_pos_08,realworld,bluesky,positive,consistent,😄,"Well done Andy Burnham! The EU reset bill has passed on its second reading - with 397 votes in favour, to just 116 in opposition. 😄"
+case_084,rw_pos_08,realworld,bluesky,positive,conflicting,😠,"Well done Andy Burnham! The EU reset bill has passed on its second reading - with 397 votes in favour, to just 116 in opposition. 😠"
+case_085,rw_pos_09,realworld,bluesky,positive,original,,Today I'm grateful for children and youth.
+case_086,rw_pos_09,realworld,bluesky,positive,consistent,😄,Today I'm grateful for children and youth. 😄
+case_087,rw_pos_09,realworld,bluesky,positive,conflicting,😠,Today I'm grateful for children and youth. 😠
+case_088,rw_pos_10,realworld,bluesky,positive,original,,I'm excited to see how the new festival comes along. Centering New Orleans culture means something to me!
+case_089,rw_pos_10,realworld,bluesky,positive,consistent,😄,I'm excited to see how the new festival comes along. Centering New Orleans culture means something to me! 😄
+case_090,rw_pos_10,realworld,bluesky,positive,conflicting,😠,I'm excited to see how the new festival comes along. Centering New Orleans culture means something to me! 😠
+case_091,rw_neg_01,realworld,bluesky,negative,original,,I'll be forever pissed off at car centric infrastructure
+case_092,rw_neg_01,realworld,bluesky,negative,consistent,😠,I'll be forever pissed off at car centric infrastructure 😠
+case_093,rw_neg_01,realworld,bluesky,negative,conflicting,😄,I'll be forever pissed off at car centric infrastructure 😄
+case_094,rw_neg_02,realworld,bluesky,negative,original,,just got a reply from a fuckin a.i. bot
+case_095,rw_neg_02,realworld,bluesky,negative,consistent,😠,just got a reply from a fuckin a.i. bot 😠
+case_096,rw_neg_02,realworld,bluesky,negative,conflicting,😄,just got a reply from a fuckin a.i. bot 😄
+case_097,rw_neg_03,realworld,bluesky,negative,original,,It is painful watching people take an exam they didn't prepare for.
+case_098,rw_neg_03,realworld,bluesky,negative,consistent,😠,It is painful watching people take an exam they didn't prepare for. 😠
+case_099,rw_neg_03,realworld,bluesky,negative,conflicting,😄,It is painful watching people take an exam they didn't prepare for. 😄
+case_100,rw_neg_04,realworld,bluesky,negative,original,,not every company needs a Wrapped why the hell is uber telling me to look back on my year
+case_101,rw_neg_04,realworld,bluesky,negative,consistent,😠,not every company needs a Wrapped why the hell is uber telling me to look back on my year 😠
+case_102,rw_neg_04,realworld,bluesky,negative,conflicting,😄,not every company needs a Wrapped why the hell is uber telling me to look back on my year 😄
+case_103,rw_neg_05,realworld,bluesky,negative,original,,"so sick of ""SMART"" phones fucking up what i just typed"
+case_104,rw_neg_05,realworld,bluesky,negative,consistent,😠,"so sick of ""SMART"" phones fucking up what i just typed 😠"
+case_105,rw_neg_05,realworld,bluesky,negative,conflicting,😄,"so sick of ""SMART"" phones fucking up what i just typed 😄"
+case_106,rw_neg_06,realworld,bluesky,negative,original,,How the hell would I know if I'm allergic to the drug you're shilling on TV? You just invented it!
+case_107,rw_neg_06,realworld,bluesky,negative,consistent,😠,How the hell would I know if I'm allergic to the drug you're shilling on TV? You just invented it! 😠
+case_108,rw_neg_06,realworld,bluesky,negative,conflicting,😄,How the hell would I know if I'm allergic to the drug you're shilling on TV? You just invented it! 😄
+case_109,rw_neg_07,realworld,bluesky,negative,original,,“And honestly” is the phrase that makes me instantly click away from a YouTube video in 2026.
+case_110,rw_neg_07,realworld,bluesky,negative,consistent,😠,“And honestly” is the phrase that makes me instantly click away from a YouTube video in 2026. 😠
+case_111,rw_neg_07,realworld,bluesky,negative,conflicting,😄,“And honestly” is the phrase that makes me instantly click away from a YouTube video in 2026. 😄
+case_112,rw_neg_08,realworld,bluesky,negative,original,,Badenoch is so utterly tiresome. How can anyone be impressed by her head of the school council routine. Not a serious person.
+case_113,rw_neg_08,realworld,bluesky,negative,consistent,😠,Badenoch is so utterly tiresome. How can anyone be impressed by her head of the school council routine. Not a serious person. 😠
+case_114,rw_neg_08,realworld,bluesky,negative,conflicting,😄,Badenoch is so utterly tiresome. How can anyone be impressed by her head of the school council routine. Not a serious person. 😄
+case_115,rw_neg_09,realworld,bluesky,negative,original,,The President of the United States is a liar.
+case_116,rw_neg_09,realworld,bluesky,negative,consistent,😠,The President of the United States is a liar. 😠
+case_117,rw_neg_09,realworld,bluesky,negative,conflicting,😄,The President of the United States is a liar. 😄
+case_118,rw_neg_10,realworld,bluesky,negative,original,,I really wish Cash App would stop sending me notifications that are not deposit alerts!
+case_119,rw_neg_10,realworld,bluesky,negative,consistent,😠,I really wish Cash App would stop sending me notifications that are not deposit alerts! 😠
+case_120,rw_neg_10,realworld,bluesky,negative,conflicting,😄,I really wish Cash App would stop sending me notifications that are not deposit alerts! 😄

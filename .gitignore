@@ -1,0 +1,20 @@
+# Virtual environments & IDE settings
+.venv/
+venv/
+.idea/
+.vscode/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Streamlit local secrets (never commit)
+.streamlit/secrets.toml
+.env

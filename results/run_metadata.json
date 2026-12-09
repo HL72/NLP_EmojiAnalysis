@@ -1,0 +1,40 @@
+{
+  "timestamp_utc": "2026-12-09T18:21:07.380101+00:00",
+  "python_version": "3.13.2",
+  "os": "Windows-11-10.0.26300-SP0",
+  "random_seed": 42,
+  "model_name": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+  "model_revision": "3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7",
+  "id2label": {
+    "0": "negative",
+    "1": "neutral",
+    "2": "positive"
+  },
+  "tweeteval_repo": "cardiffnlp/tweet_eval",
+  "tweeteval_subset": "sentiment",
+  "tweeteval_split": "test",
+  "tweeteval_revision": "b3a375baf0f409c77e6bc7aa35102b7b3534f8be",
+  "emojis": {
+    "positive": {
+      "char": "😄",
+      "codepoint": "U+1F604"
+    },
+    "negative": {
+      "char": "😠",
+      "codepoint": "U+1F620"
+    }
+  },
+  "packages": {
+    "transformers": "5.27.0",
+    "torch": "2.9.1+cpu",
+    "datasets": "5.2.0",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6",
+    "scipy": "1.16.3",
+    "matplotlib": "3.10.7",
+    "gradio": "6.33.0",
+    "sklearn": "1.7.2",
+    "emoji": "2.16.0",
+    "huggingface_hub": "2.6.0"
+  }
+}
