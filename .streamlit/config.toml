@@ -6,8 +6,9 @@ enableCORS = false
 gatherUsageStats = false
 
 [theme]
-primaryColor = "#2B6CB0"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F7FAFC"
-textColor = "#1A202C"
+base = "dark"
+primaryColor = "#63B3ED"
+backgroundColor = "#0E1117"
+secondaryBackgroundColor = "#1A202C"
+textColor = "#F7FAFC"
 font = "sans serif"
