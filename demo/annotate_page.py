@@ -90,11 +90,13 @@ def _ensure_member_loaded(
     source_key = f"ann_source_{member_id}"
     warn_key = f"ann_load_warn_{member_id}"
 
-    if not force_reload and draft_key in st.session_state:
-        return
-
     assigned = get_member_slice(base_sheet, member_id)
     assigned_ids = assigned["annotation_id"].tolist()
+
+    if not force_reload and draft_key in st.session_state:
+        existing_draft = st.session_state.get(draft_key, {})
+        if set(existing_draft.keys()) == set(assigned_ids):
+            return
 
     warning_msg = None
     try:
@@ -108,6 +110,7 @@ def _ensure_member_loaded(
     st.session_state[saved_key] = copy.deepcopy(normalized)
     st.session_state[source_key] = src
     st.session_state[warn_key] = warning_msg
+    st.session_state.pop(f"ann_focus_idx_{member_id}", None)
     _clear_member_widget_keys(member_id)
 
 
@@ -202,6 +205,9 @@ def render_annotation_page() -> None:
         return
 
     gh_cfg = resolve_github_config(st.secrets)
+    st.caption(
+        f"目前標註表共 **{len(base_sheet)}** 則 Bluesky 貼文（含 15 則補標：`ann_131`–`ann_145`）。"
+    )
 
     member_id = st.radio(
         "選擇組員",

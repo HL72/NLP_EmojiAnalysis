@@ -3,7 +3,7 @@
 Uses the exact same pinned pretrained model and model-card preprocessing as the main study:
 - cardiffnlp/twitter-roberta-base-sentiment-latest (revision 3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7)
 - Displays Original, +😄, +😠 (and optional custom emoji) side-by-side with 3-class probabilities.
-- Includes a Study Results & Figures tab and a Bluesky 資料標註 tab for members A/B/C/D.
+- Includes a Study Results & Figures tab and a Bluesky 資料標註 tab for members A/B/C/D (145 rows incl. 15 supplemental).
 
 Run locally:
     streamlit run demo/streamlit_app.py
