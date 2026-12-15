@@ -203,19 +203,15 @@ def render_annotation_page() -> None:
 
     gh_cfg = resolve_github_config(st.secrets)
 
-    sel_col, info_col, reload_col = st.columns([1.2, 2.6, 1.2])
-    with sel_col:
-        member_id = st.selectbox(
-            "選擇組員",
-            options=list(MEMBER_ORDER),
-            key="ann_active_member",
-            label_visibility="collapsed",
-        )
+    member_id = st.radio(
+        "選擇組員",
+        options=list(MEMBER_ORDER),
+        horizontal=True,
+        key="ann_active_member",
+        label_visibility="collapsed",
+    )
     spec = MEMBERS[member_id]
     _ensure_member_loaded(member_id, base_sheet, gh_cfg)
-
-    with info_col:
-        st.markdown("<div style='height:30px;'></div>", unsafe_allow_html=True)
 
     load_warn = st.session_state.get(f"ann_load_warn_{member_id}")
     if load_warn:
