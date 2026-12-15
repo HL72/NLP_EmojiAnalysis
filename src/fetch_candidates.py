@@ -1,8 +1,9 @@
-"""Stage 1A: Fetch and filter candidate pools for TweetEval and Bluesky.
+"""Stage 1A: Fetch and filter expanded candidate pools for TweetEval and Bluesky (N=200 scale).
 
 Strictly follows Section 0.2 & 4:
 - Does NOT load or execute the sentiment model.
 - Reads TweetEval label mapping from dataset metadata.
+- Uses HTTP keep-alive session for fast, polite Bluesky public feed collection.
 - Saves NO handles, DIDs, URLs, display names, or other PII from Bluesky.
 """
 
@@ -26,9 +27,8 @@ import config
 from src.utils import normalize_whitespace, passes_common_filter, word_count
 
 BSKY_PUBLIC_API = "https://public.api.bsky.app/xrpc"
-HEADERS = {"User-Agent": "NLPEmojiSentimentStudy/1.0 (Academic Research)"}
+HEADERS = {"User-Agent": "NLPEmojiSentimentStudy/2.0 (Academic Research)"}
 
-# Diverse public English Bluesky feeds (discovered via public API)
 DEFAULT_BSKY_FEEDS = [
     "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot",
     "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/hot-classic",
@@ -37,8 +37,8 @@ DEFAULT_BSKY_FEEDS = [
 ]
 
 
-def fetch_tweeteval_candidates(n_per_polarity: int = 50) -> pd.DataFrame:
-    """Download TweetEval sentiment test split, filter per 4.3, sample 50 pos + 50 neg."""
+def fetch_tweeteval_candidates(n_per_polarity: int = 140) -> pd.DataFrame:
+    """Download TweetEval sentiment test split, filter per 4.3, sample 140 pos + 140 neg."""
     ds = load_dataset(
         config.TWEETEVAL_REPO,
         config.TWEETEVAL_SUBSET,
@@ -96,7 +96,6 @@ def fetch_tweeteval_candidates(n_per_polarity: int = 50) -> pd.DataFrame:
         chosen = rng.sample(pool, n_per_polarity)
         sampled.extend(chosen)
 
-    # Sort deterministically by polarity then orig_test_index
     sampled.sort(key=lambda r: (r["gold"], r["orig_test_index"]))
     for i, item in enumerate(sampled, start=1):
         item["candidate_id"] = f"te_cand_{i:03d}"
@@ -118,17 +117,32 @@ def fetch_tweeteval_candidates(n_per_polarity: int = 50) -> pd.DataFrame:
     return df
 
 
-def discover_public_bsky_feeds(limit: int = 80) -> list[str]:
+def discover_public_bsky_feeds(session: requests.Session, limit: int = 180) -> list[str]:
     """Fetch popular public Bluesky feed URIs via unauthenticated endpoint."""
     feeds = list(DEFAULT_BSKY_FEEDS)
-    skip_keywords = ("nsfw", "18+", "adult", "furry", "lewd", "porn", "nude", "kink", "hentai")
+    skip_keywords = (
+        "nsfw",
+        "18+",
+        "adult",
+        "furry",
+        "lewd",
+        "porn",
+        "nude",
+        "kink",
+        "hentai",
+        "erotic",
+        "after dark",
+        "yiff",
+        "onlyfans",
+        "sex",
+    )
     cursor = None
     while len(feeds) < limit:
-        params: dict[str, Any] = {"limit": 50}
+        params: dict[str, Any] = {"limit": 100}
         if cursor:
             params["cursor"] = cursor
         try:
-            r = requests.get(
+            r = session.get(
                 f"{BSKY_PUBLIC_API}/app.bsky.unspecced.getPopularFeedGenerators",
                 params=params,
                 headers=HEADERS,
@@ -156,30 +170,58 @@ def discover_public_bsky_feeds(limit: int = 80) -> list[str]:
     return feeds[:limit]
 
 
-def fetch_bluesky_candidates(target_count: int = 350) -> pd.DataFrame:
+def fetch_bluesky_candidates(target_count: int = 1100, preserve_existing: bool = True) -> pd.DataFrame:
     """Fetch anonymized standalone English public posts from Bluesky feeds."""
-    feeds = discover_public_bsky_feeds(limit=75)
-    print(f"[Bluesky] Querying up to {len(feeds)} public feeds...")
-
     candidates: list[dict[str, Any]] = []
     seen_texts: set[str] = set()
 
-    for feed_uri in feeds:
+    if preserve_existing and config.BLUESKY_CANDIDATES_PATH.exists():
+        old_df = pd.read_csv(config.BLUESKY_CANDIDATES_PATH, encoding="utf-8")
+        for row in old_df.to_dict(orient="records"):
+            text = normalize_whitespace(str(row["text"]))
+            key = text.lower()
+            if key in seen_texts:
+                continue
+            passed, _ = passes_common_filter(
+                text,
+                min_words=config.MIN_WORDS,
+                max_words=config.MAX_WORDS,
+                allow_hashtags=False,
+            )
+            if not passed:
+                continue
+            seen_texts.add(key)
+            candidates.append(
+                {
+                    "dataset": "realworld",
+                    "source_platform": "bluesky",
+                    "year_month": str(row.get("year_month", "2026-12")),
+                    "word_count": word_count(text),
+                    "text": text,
+                }
+            )
+        print(f"[Bluesky] Preserved {len(candidates)} existing clean candidates.")
+
+    session = requests.Session()
+    feeds = discover_public_bsky_feeds(session, limit=200)
+    print(f"[Bluesky] Querying up to {len(feeds)} public feeds toward target={target_count}...")
+
+    for feed_idx, feed_uri in enumerate(feeds, start=1):
         if len(candidates) >= target_count:
             break
         cursor = None
-        for _page in range(3):
+        for _page in range(5):
             if len(candidates) >= target_count:
                 break
             params: dict[str, Any] = {"feed": feed_uri, "limit": 100}
             if cursor:
                 params["cursor"] = cursor
             try:
-                resp = requests.get(
+                resp = session.get(
                     f"{BSKY_PUBLIC_API}/app.bsky.feed.getFeed",
                     params=params,
                     headers=HEADERS,
-                    timeout=15,
+                    timeout=12,
                 )
             except requests.RequestException:
                 break
@@ -192,18 +234,14 @@ def fetch_bluesky_candidates(target_count: int = 350) -> pd.DataFrame:
 
             for entry in items:
                 post = entry.get("post", {})
-                # Skip posts carrying moderation/adult labels
-                labels = post.get("labels") or []
-                if labels:
+                if post.get("labels"):
                     continue
                 record = post.get("record", {})
-                # Standalone text-only posts (no reply parent, no embedded image/link/quote)
                 if record.get("reply") is not None:
                     continue
                 if record.get("embed") is not None:
                     continue
                 if record.get("facets"):
-                    # Facets indicate mentions, links, or tags
                     continue
                 langs = record.get("langs") or []
                 if langs and not any(str(l).lower().startswith("en") for l in langs):
@@ -243,14 +281,17 @@ def fetch_bluesky_candidates(target_count: int = 350) -> pd.DataFrame:
             cursor = data.get("cursor")
             if not cursor:
                 break
-            time.sleep(0.15)
+            time.sleep(0.05)
 
-    print(f"[Bluesky] Collected {len(candidates)} filtered standalone English candidates.")
+        if feed_idx % 25 == 0:
+            print(f"[Bluesky] Progress: {feed_idx}/{len(feeds)} feeds -> {len(candidates)} candidates", flush=True)
+
+    print(f"[Bluesky] Collected {len(candidates)} total filtered standalone English candidates.")
     rng = random.Random(config.RANDOM_SEED)
     rng.shuffle(candidates)
 
     for i, item in enumerate(candidates, start=1):
-        item["candidate_id"] = f"bsky_cand_{i:03d}"
+        item["candidate_id"] = f"bsky_cand_{i:04d}"
 
     cols = [
         "candidate_id",
@@ -268,5 +309,5 @@ def fetch_bluesky_candidates(target_count: int = 350) -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    fetch_tweeteval_candidates(n_per_polarity=50)
-    fetch_bluesky_candidates(target_count=350)
+    fetch_tweeteval_candidates(n_per_polarity=140)
+    fetch_bluesky_candidates(target_count=1100, preserve_existing=True)

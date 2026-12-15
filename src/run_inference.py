@@ -116,7 +116,7 @@ def run_inference() -> tuple[pd.DataFrame, pd.DataFrame]:
 
     records = []
     with torch.no_grad():
-        for _, row in cases_df.iterrows():
+        for idx_row, (_, row) in enumerate(cases_df.iterrows(), start=1):
             raw_input = str(row["input_text"])
             preprocessed = preprocess_model_card(raw_input)
             encoded = tokenizer(preprocessed, return_tensors="pt", truncation=True, max_length=512)
@@ -154,6 +154,8 @@ def run_inference() -> tuple[pd.DataFrame, pd.DataFrame]:
                     "sentiment_score": round(sentiment_score, 6),
                 }
             )
+            if idx_row % 100 == 0 or idx_row == len(cases_df):
+                print(f"[Stage 3] Processed {idx_row}/{len(cases_df)} test cases...", flush=True)
 
     pred_df = pd.DataFrame(records)
     config.RESULTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -226,7 +228,9 @@ def run_inference() -> tuple[pd.DataFrame, pd.DataFrame]:
         )
 
     wide_df = pd.DataFrame(wide_rows)
-    assert len(wide_df) == config.TOTAL_TEXTS, f"Expected 40 wide rows, got {len(wide_df)}"
+    assert len(wide_df) == config.TOTAL_TEXTS, (
+        f"Expected {config.TOTAL_TEXTS} wide rows, got {len(wide_df)}"
+    )
     wide_df.to_csv(config.PREDICTIONS_WIDE_PATH, index=False, encoding="utf-8")
     print(f"[Stage 3] Saved {len(wide_df)} wide rows -> {config.PREDICTIONS_WIDE_PATH}")
 

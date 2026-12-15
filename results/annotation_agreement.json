@@ -1,8 +1,13 @@
 {
+  "annotation_scope": "bluesky_only",
   "human_verification_completed": false,
   "cohen_kappa": null,
+  "cohen_kappa_binary": null,
   "n_double_annotated": 0,
   "n_agreements": 0,
+  "n_agreed_positive": 0,
+  "n_agreed_negative": 0,
+  "n_agreed_exclude": 0,
   "n_disagreements": 0,
   "substitutions": []
 }

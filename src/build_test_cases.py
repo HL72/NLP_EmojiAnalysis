@@ -64,8 +64,12 @@ def build_test_cases() -> pd.DataFrame:
     df = pd.DataFrame(rows)
 
     # Section 5 programmatic assertions
-    assert len(df) == config.TOTAL_TEST_CASES, f"Expected 120 rows, got {len(df)}"
-    assert df["text_id"].nunique() == config.TOTAL_TEXTS, "Expected 40 unique text_ids"
+    assert len(df) == config.TOTAL_TEST_CASES, (
+        f"Expected {config.TOTAL_TEST_CASES} rows, got {len(df)}"
+    )
+    assert df["text_id"].nunique() == config.TOTAL_TEXTS, (
+        f"Expected {config.TOTAL_TEXTS} unique text_ids, got {df['text_id'].nunique()}"
+    )
 
     for tid, grp in df.groupby("text_id"):
         assert len(grp) == 3, f"{tid} does not have 3 conditions"

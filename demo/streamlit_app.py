@@ -1,9 +1,9 @@
-"""Local Streamlit live demo for 'Do Emojis Change AI's Sentiment Predictions?'.
+"""Local & cloud Streamlit app for 'Do Emojis Change AI's Sentiment Predictions?'.
 
 Uses the exact same pinned pretrained model and model-card preprocessing as the main study:
 - cardiffnlp/twitter-roberta-base-sentiment-latest (revision 3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7)
 - Displays Original, +😄, +😠 (and optional custom emoji) side-by-side with 3-class probabilities.
-- Includes an Experiment Explorer tab showing the 40-text results and generated figures F1-F4.
+- Includes a Study Results & Figures tab and a Bluesky 資料標註 tab for members A/B/C/D.
 
 Run locally:
     streamlit run demo/streamlit_app.py
@@ -32,6 +32,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 import config
+from demo.annotate_page import render_annotation_page
 from src.utils import preprocess_model_card
 
 PRESET_EXAMPLES = {
@@ -94,6 +95,7 @@ def load_model_bundle():
     return tokenizer, model, id2label, label2id
 
 
+@st.cache_data(show_spinner=False, max_entries=256)
 def predict_single(text: str) -> dict[str, float | str]:
     tokenizer, model, id2label, label2id = load_model_bundle()
     preprocessed = preprocess_model_card(text)
@@ -232,12 +234,13 @@ def render_live_tester() -> None:
 
 
 def render_experiment_explorer() -> None:
-    st.subheader("Study Results Explorer (40 Texts × 3 Conditions = 120 Cases)")
     if not config.PREDICTIONS_WIDE_PATH.exists():
+        st.subheader("Study Results Explorer")
         st.warning("Results not found yet. Run `python run_all.py` first.")
         return
 
     wide = pd.read_csv(config.PREDICTIONS_WIDE_PATH, encoding="utf-8")
+    st.subheader(f"Study Results Explorer ({len(wide)} Texts × 3 Conditions = {len(wide) * 3} Cases)")
 
     # Filter controls
     fcol1, fcol2, fcol3 = st.columns(3)
@@ -303,11 +306,15 @@ def main() -> None:
         "Softmax probabilities are uncalibrated model scores, not calibrated human confidence."
     )
 
-    tab_live, tab_results = st.tabs(["Live Demo", "Study Results & Figures"])
+    tab_live, tab_results, tab_annotate = st.tabs(
+        ["Live Demo", "Study Results & Figures", "Bluesky 資料標註"]
+    )
     with tab_live:
         render_live_tester()
     with tab_results:
         render_experiment_explorer()
+    with tab_annotate:
+        render_annotation_page()
 
 
 if __name__ == "__main__":

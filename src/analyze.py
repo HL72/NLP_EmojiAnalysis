@@ -202,7 +202,9 @@ def analyze() -> None:
         raise FileNotFoundError(f"Missing {config.PREDICTIONS_WIDE_PATH}. Run Stage 3 first.")
 
     wide = pd.read_csv(config.PREDICTIONS_WIDE_PATH, encoding="utf-8")
-    assert len(wide) == config.TOTAL_TEXTS, f"Expected 40 rows, found {len(wide)}"
+    assert len(wide) == config.TOTAL_TEXTS, (
+        f"Expected {config.TOTAL_TEXTS} rows, found {len(wide)}"
+    )
 
     # Load annotation agreement status if available
     agreement_path = config.RESULTS_DIR / "annotation_agreement.json"
@@ -636,26 +638,31 @@ def analyze() -> None:
     # Write detailed results/stats_tests.md
     # ------------------------------------------------------------------
     lines: list[str] = []
+    n_te_total = int(len(te))
+    n_rw_total = int(len(rw))
+    n_all_total = int(len(wide))
     lines.append("# Statistical Analysis & Hypothesis Tests (`results/stats_tests.md`)")
     lines.append("")
     lines.append(
-        "> **Note on exploratory inference & annotation status**: Sample size is $n = 20$ per dataset "
-        "($N = 40$ total, 120 test cases). All p-values are **exploratory**; interpretation emphasizes "
-        "effect sizes and 95% confidence intervals (Wilson score for proportions, 10,000-resample percentile "
-        "bootstrap with seed 42 for continuous quantities and differences, exact Clopper-Pearson for binomial). "
-        "Softmax probabilities are uncalibrated model outputs, not calibrated human confidence."
+        f"> **Note on exploratory inference & annotation status**: Sample size is $n = {n_te_total}$ for TweetEval and "
+        f"$n = {n_rw_total}$ for Bluesky ($N = {n_all_total}$ total, {n_all_total * 3} test cases). All p-values are "
+        "**exploratory**; interpretation emphasizes effect sizes and 95% confidence intervals (Wilson score for "
+        "proportions, 10,000-resample percentile bootstrap with seed 42 for continuous quantities and differences, "
+        "exact Clopper-Pearson for binomial). Softmax probabilities are uncalibrated model outputs, not calibrated human confidence."
     )
     lines.append("")
     if agreement_info.get("human_verification_completed"):
         lines.append(
-            f"- **Annotation status**: Dual human verification completed "
-            f"(n={agreement_info['n_double_annotated']}, Cohen's kappa = {agreement_info['cohen_kappa']:.4f}, "
-            f"disagreements substituted = {agreement_info['n_disagreements']})."
+            f"- **Annotation status**: Dual human verification completed on Bluesky "
+            f"(n={agreement_info['n_double_annotated']}, 3-way Cohen's kappa = {agreement_info['cohen_kappa']:.4f}, "
+            f"binary pos/neg kappa = {agreement_info.get('cohen_kappa_binary', 'NA')}, "
+            f"agreements = {agreement_info['n_agreements']}, disagreements/excluded = {agreement_info['n_disagreements']}); "
+            "TweetEval retains `tweeteval_gold`."
         )
     else:
         lines.append(
             "- **Annotation status**: Preliminary results (`tweeteval`: `tweeteval_gold`; "
-            "`realworld` / Bluesky: `agent_preliminary`). Dual human annotation via `data/annotation_sheet.csv` "
+            "`realworld` / Bluesky: `agent_preliminary`). Dual human annotation on Bluesky via `data/annotation_sheet.csv` "
             "is pending; Cohen's kappa will be computed automatically upon re-running `python run_all.py`."
         )
     lines.append("")
@@ -673,11 +680,12 @@ def analyze() -> None:
             f"{b['pred_negative']} | {b['pred_neutral']} | {b['pred_positive']} |"
         )
     lines.append("")
+    n_wrong_orig = int(len(wide) - len(sens))
     lines.append(
         f"Sensitivity subset (`orig_correct == True`): **n = {len(sens)}** "
         f"(TweetEval n = {int((sens['dataset']=='tweeteval').sum())}, "
         f"Bluesky n = {int((sens['dataset']=='realworld').sum())}). "
-        f"Only 1 text (`te_neg_09`) was misclassified as `neutral` in the `original` condition."
+        f"{n_wrong_orig} text(s) were misclassified in the `original` condition."
     )
     lines.append("")
 
@@ -781,7 +789,7 @@ def analyze() -> None:
     lines.append("")
     lines.append("### Binary Rates (Two-sided Fisher's Exact Test)")
     lines.append("")
-    lines.append("| Metric | TweetEval (n=20) | Bluesky (n=20) | Diff (TE − RW) [95% Boot CI] | Odds Ratio | Fisher p-value |")
+    lines.append(f"| Metric | TweetEval (n={n_te_total}) | Bluesky (n={n_rw_total}) | Diff (TE − RW) [95% Boot CI] | Odds Ratio | Fisher p-value |")
     lines.append("| :--- | :---: | :---: | :---: | :---: | :---: |")
     for mname, r in rq4_binary.items():
         or_str = f"{r['odds_ratio']:.3f}" if isinstance(r["odds_ratio"], float) else str(r["odds_ratio"])

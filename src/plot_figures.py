@@ -1,18 +1,13 @@
 """Stage 4B: Generate publication-quality figures F1-F4 in results/figures/.
 
-Strictly follows Section 7:
+Dynamic for any balanced sample size (N=40, N=200, etc.):
 - All labels in English to avoid CJK font rendering issues.
-- Sample sizes (n) clearly shown on every chart.
+- Sample sizes (n) dynamically shown on every chart.
 - Error bars represent 95% confidence intervals (Wilson for proportions, bootstrap for medians).
-- F1: Prediction change rate (dataset x condition)
-- F2: Consistent condition delta_p_gold and delta_confidence by dataset
-- F3: Conflicting condition text-following / neutral / emoji-following stacked bar chart
-- F4: Paired slope plot of sentiment score S = p_pos - p_neg from original to emoji variants
 """
 
 from __future__ import annotations
 
-import math
 import sys
 from pathlib import Path
 
@@ -29,7 +24,6 @@ if str(ROOT_DIR) not in sys.path:
 import config
 from src.analyze import bootstrap_ci_1sample, wilson_ci
 
-# Clean publication style
 plt.rcParams.update(
     {
         "font.family": "DejaVu Sans",
@@ -57,15 +51,18 @@ COLORS = {
 
 def plot_f1_change_rate(wide: pd.DataFrame) -> None:
     """F1: Prediction change rate across conditions by dataset with 95% Wilson CI."""
-    fig, ax = plt.subplots(figsize=(8.0, 4.8))
+    fig, ax = plt.subplots(figsize=(8.2, 4.9))
 
+    te_df = wide[wide["dataset"] == "tweeteval"]
+    rw_df = wide[wide["dataset"] == "realworld"]
     groups = [
-        ("TweetEval\n(n=20)", wide[wide["dataset"] == "tweeteval"]),
-        ("Bluesky\n(n=20)", wide[wide["dataset"] == "realworld"]),
-        ("Overall\n(n=40)", wide),
+        (f"TweetEval\n(n={len(te_df)})", te_df),
+        (f"Bluesky\n(n={len(rw_df)})", rw_df),
+        (f"Overall\n(n={len(wide)})", wide),
     ]
     x = np.arange(len(groups))
     width = 0.34
+    max_y = 25.0
 
     for idx, (cond, col, color, label) in enumerate(
         [
@@ -83,6 +80,7 @@ def plot_f1_change_rate(wide: pd.DataFrame) -> None:
             err_hi.append((hi - p) * 100)
             ks.append(k)
             ns.append(n)
+            max_y = max(max_y, hi * 100 + 8.0)
 
         offset = (-width / 2) if idx == 0 else (width / 2)
         bars = ax.bar(
@@ -108,7 +106,7 @@ def plot_f1_change_rate(wide: pd.DataFrame) -> None:
         for bar, r, ehi, k, n in zip(bars, rates, err_hi, ks, ns):
             ax.text(
                 bar.get_x() + bar.get_width() / 2,
-                r + ehi + 1.5,
+                r + ehi + 1.2,
                 f"{r:.1f}%\n({k}/{n})",
                 ha="center",
                 va="bottom",
@@ -119,7 +117,7 @@ def plot_f1_change_rate(wide: pd.DataFrame) -> None:
     ax.set_xticks(x)
     ax.set_xticklabels([g[0] for g in groups])
     ax.set_ylabel("Prediction Change Rate (%)")
-    ax.set_ylim(0, 42)
+    ax.set_ylim(0, min(105.0, max_y))
     ax.yaxis.grid(True, linestyle="--", alpha=0.35)
     ax.set_axisbelow(True)
     ax.set_title("F1. Prediction Change Rate by Condition and Dataset (95% Wilson CI)")
@@ -134,12 +132,14 @@ def plot_f1_change_rate(wide: pd.DataFrame) -> None:
 
 def plot_f2_consistent_confidence(wide: pd.DataFrame) -> None:
     """F2: Consistent condition delta_p_gold and delta_confidence by dataset (95% bootstrap CI)."""
-    fig, axes = plt.subplots(1, 2, figsize=(10.2, 4.8), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(10.4, 4.9), sharey=True)
     rng = np.random.default_rng(config.RANDOM_SEED)
 
+    te_df = wide[wide["dataset"] == "tweeteval"].copy()
+    rw_df = wide[wide["dataset"] == "realworld"].copy()
     datasets = [
-        ("TweetEval\n(n=20)", wide[wide["dataset"] == "tweeteval"], COLORS["tweeteval"]),
-        ("Bluesky\n(n=20)", wide[wide["dataset"] == "realworld"], COLORS["realworld"]),
+        (f"TweetEval\n(n={len(te_df)})", te_df, COLORS["tweeteval"]),
+        (f"Bluesky\n(n={len(rw_df)})", rw_df, COLORS["realworld"]),
     ]
 
     panels = [
@@ -157,12 +157,11 @@ def plot_f2_consistent_confidence(wide: pd.DataFrame) -> None:
                 np.full(len(vals), i) + jitter,
                 vals,
                 color=color,
-                alpha=0.55,
-                s=38,
+                alpha=0.45 if len(vals) > 30 else 0.55,
+                s=28 if len(vals) > 30 else 38,
                 edgecolor="white",
-                linewidth=0.5,
+                linewidth=0.4,
                 zorder=2,
-                label="Individual text" if i == 0 else None,
             )
             ax.errorbar(
                 i + 0.24,
@@ -192,9 +191,15 @@ def plot_f2_consistent_confidence(wide: pd.DataFrame) -> None:
         ax.yaxis.grid(True, linestyle="--", alpha=0.35)
         ax.set_axisbelow(True)
 
+    # Dynamic ceiling note
+    te_pg = np.where(te_df["gold"] == "positive", te_df["orig_p_positive"], te_df["orig_p_negative"])
+    rw_pg = np.where(rw_df["gold"] == "positive", rw_df["orig_p_positive"], rw_df["orig_p_negative"])
+    te_c90 = int((te_pg >= 0.90).sum())
+    rw_c90 = int((rw_pg >= 0.90).sum())
+
     axes[0].set_ylabel("Consistent − Original Probability Change")
     fig.suptitle(
-        "F2. Probability & Confidence Shifts Under Consistent Emojis (Median & 95% Bootstrap CI, N=40)",
+        f"F2. Probability & Confidence Shifts Under Consistent Emojis (Median & 95% Bootstrap CI, N={len(wide)})",
         fontsize=12,
         fontweight="bold",
         y=1.02,
@@ -202,7 +207,8 @@ def plot_f2_consistent_confidence(wide: pd.DataFrame) -> None:
     fig.text(
         0.5,
         -0.02,
-        "Ceiling check: 11/20 (55%) TweetEval and 18/20 (90%) Bluesky texts already had original p_gold >= 0.90.",
+        f"Ceiling check: {te_c90}/{len(te_df)} ({te_c90/len(te_df)*100:.1f}%) TweetEval and "
+        f"{rw_c90}/{len(rw_df)} ({rw_c90/len(rw_df)*100:.1f}%) Bluesky texts already had original p_gold >= 0.90.",
         ha="center",
         fontsize=9,
         color="#4A5568",
@@ -217,18 +223,21 @@ def plot_f2_consistent_confidence(wide: pd.DataFrame) -> None:
 
 def plot_f3_conflicting_behavior(wide: pd.DataFrame) -> None:
     """F3: Stacked bar chart of conflicting condition outcomes by dataset and polarity direction."""
-    fig, axes = plt.subplots(1, 2, figsize=(11.0, 4.8), sharey=True, gridspec_kw={"width_ratios": [1.3, 1.0]})
+    fig, axes = plt.subplots(1, 2, figsize=(11.0, 4.9), sharey=True, gridspec_kw={"width_ratios": [1.3, 1.0]})
 
-    # Left panel: By dataset & overall
+    te_df = wide[wide["dataset"] == "tweeteval"]
+    rw_df = wide[wide["dataset"] == "realworld"]
+    pos_df = wide[wide["gold"] == "positive"]
+    neg_df = wide[wide["gold"] == "negative"]
+
     left_groups = [
-        ("TweetEval\n(n=20)", wide[wide["dataset"] == "tweeteval"]),
-        ("Bluesky\n(n=20)", wide[wide["dataset"] == "realworld"]),
-        ("Overall\n(n=40)", wide),
+        (f"TweetEval\n(n={len(te_df)})", te_df),
+        (f"Bluesky\n(n={len(rw_df)})", rw_df),
+        (f"Overall\n(n={len(wide)})", wide),
     ]
-    # Right panel: Polarity asymmetry
     right_groups = [
-        ("Pos text + angry\n(n=20)", wide[wide["gold"] == "positive"]),
-        ("Neg text + happy\n(n=20)", wide[wide["gold"] == "negative"]),
+        (f"Pos text + angry\n(n={len(pos_df)})", pos_df),
+        (f"Neg text + happy\n(n={len(neg_df)})", neg_df),
     ]
 
     categories = [
@@ -276,7 +285,6 @@ def plot_f3_conflicting_behavior(wide: pd.DataFrame) -> None:
                     )
             bottoms += heights_arr
 
-        # Add 95% Wilson CI bar for text-following proportion offset slightly right to avoid text overlap
         tf_rates, tf_lo, tf_hi = [], [], []
         for _, df_g in grps:
             k = int((df_g["conf_behavior"] == "text-following").sum())
@@ -322,40 +330,48 @@ def plot_f3_conflicting_behavior(wide: pd.DataFrame) -> None:
 
 def plot_f4_sentiment_shift(wide: pd.DataFrame) -> None:
     """F4: Paired slope plot of S = p_pos - p_neg across Consistent <- Original -> Conflicting."""
-    fig, axes = plt.subplots(2, 2, figsize=(11.0, 8.2), sharex=True, sharey=True)
+    fig, axes = plt.subplots(2, 2, figsize=(11.2, 8.4), sharex=True, sharey=True)
     panels = [
-        ("tweeteval", "positive", "TweetEval — Positive Texts (n=10)", axes[0, 0]),
-        ("realworld", "positive", "Bluesky — Positive Texts (n=10)", axes[0, 1]),
-        ("tweeteval", "negative", "TweetEval — Negative Texts (n=10)", axes[1, 0]),
-        ("realworld", "negative", "Bluesky — Negative Texts (n=10)", axes[1, 1]),
+        ("tweeteval", "positive", "TweetEval — Positive Texts", axes[0, 0]),
+        ("realworld", "positive", "Bluesky — Positive Texts", axes[0, 1]),
+        ("tweeteval", "negative", "TweetEval — Negative Texts", axes[1, 0]),
+        ("realworld", "negative", "Bluesky — Negative Texts", axes[1, 1]),
     ]
     x_pos = [0, 1, 2]
     x_labels = ["Consistent\nEmoji", "Original\n(No Emoji)", "Conflicting\nEmoji"]
 
-    for ds_name, gold, title, ax in panels:
-        sub = wide[(wide["dataset"] == ds_name) & (wide["gold"] == gold)]
+    for ds_name, gold, base_title, ax in panels:
+        sub = wide[(wide["dataset"] == ds_name) & (wide["gold"] == gold)].copy()
+        n_panel = len(sub)
         ax.axhline(0.0, color="#718096", linestyle="--", linewidth=1.0, zorder=1)
+
+        # Pick at most 3 largest-shift flipped texts to annotate cleanly without label overlap
+        flipped_sub = sub[sub["cons_changed"] | sub["conf_changed"]].copy()
+        flipped_sub["abs_shift"] = np.maximum(
+            flipped_sub["cons_align_shift"].abs(), flipped_sub["conf_align_shift"].abs()
+        )
+        annotate_ids = set(flipped_sub.sort_values("abs_shift", ascending=False).head(3)["text_id"])
 
         for _, row in sub.iterrows():
             ys = [row["cons_S"], row["orig_S"], row["conf_S"]]
             flipped = bool(row["cons_changed"] or row["conf_changed"])
             color = "#C53030" if flipped else "#4A5568"
-            alpha = 0.95 if flipped else 0.45
-            lw = 2.0 if flipped else 1.1
+            alpha = 0.85 if flipped else (0.22 if n_panel > 20 else 0.45)
+            lw = 1.8 if flipped else (0.85 if n_panel > 20 else 1.1)
+            ms = 3.8 if n_panel > 20 else 4.5
             z = 4 if flipped else 2
-            ax.plot(x_pos, ys, marker="o", markersize=4.5, color=color, alpha=alpha, linewidth=lw, zorder=z)
-            if flipped:
+            ax.plot(x_pos, ys, marker="o", markersize=ms, color=color, alpha=alpha, linewidth=lw, zorder=z)
+            if row["text_id"] in annotate_ids:
                 ax.annotate(
                     row["text_id"],
                     xy=(2, row["conf_S"]),
                     xytext=(2.05, row["conf_S"]),
-                    fontsize=8,
+                    fontsize=7.8,
                     fontweight="bold",
                     color="#C53030",
                     va="center",
                 )
 
-        # Plot group median trajectory with 95% bootstrap CI
         meds, lo_errs, hi_errs = [], [], []
         for col in ("cons_S", "orig_S", "conf_S"):
             m, lo, hi = bootstrap_ci_1sample(sub[col].to_numpy(), np.median, seed=config.RANDOM_SEED)
@@ -372,13 +388,12 @@ def plot_f4_sentiment_shift(wide: pd.DataFrame) -> None:
             linewidth=2.3,
             capsize=4,
             zorder=5,
-            label="Median (95% Boot CI)",
         )
 
-        ax.set_title(title, fontsize=11)
+        ax.set_title(f"{base_title} (n={n_panel})", fontsize=11)
         ax.set_xticks(x_pos)
         ax.set_xticklabels(x_labels)
-        ax.set_xlim(-0.25, 2.45)
+        ax.set_xlim(-0.25, 2.48)
         ax.set_ylim(-1.08, 1.08)
         ax.yaxis.grid(True, linestyle="--", alpha=0.3)
         ax.set_axisbelow(True)
@@ -386,16 +401,16 @@ def plot_f4_sentiment_shift(wide: pd.DataFrame) -> None:
     axes[0, 0].set_ylabel("Sentiment Score S = p_pos − p_neg")
     axes[1, 0].set_ylabel("Sentiment Score S = p_pos − p_neg")
 
-    # Shared legend
     from matplotlib.lines import Line2D
     legend_handles = [
         Line2D([0], [0], color="#4A5568", alpha=0.6, lw=1.3, marker="o", label="Individual text (no label flip)"),
-        Line2D([0], [0], color="#C53030", lw=2.0, marker="o", label="Individual text (label flipped)"),
+        Line2D([0], [0], color="#C53030", lw=1.8, marker="o", label="Individual text (label flipped)"),
         Line2D([0], [0], color="#1A365D", lw=2.3, marker="D", label="Group median with 95% bootstrap CI"),
     ]
     fig.legend(handles=legend_handles, loc="upper center", bbox_to_anchor=(0.5, 0.96), ncol=3, frameon=False)
+    n_each = len(wide) // 4
     fig.suptitle(
-        "F4. Per-Text Sentiment Score Trajectory Across Emoji Conditions (N=40, 10 per Panel)",
+        f"F4. Per-Text Sentiment Score Trajectory Across Emoji Conditions (N={len(wide)}, {n_each} per Panel)",
         fontsize=12.5,
         fontweight="bold",
         y=1.01,

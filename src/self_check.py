@@ -1,19 +1,8 @@
-"""Stage 6: Automated self-check script covering all Section 9 requirements.
-
-Verifies:
-1. selected_texts.csv has exactly 40 rows: 2 datasets x 2 polarities x 10.
-2. Zero selected texts contain emojis, emoticons, @mentions, URLs, hashtags, or PII patterns.
-3. test_cases.csv has exactly 120 rows, 3 conditions per text differing ONLY by trailing emoji.
-4. Every prediction row in results/predictions.csv has probability sum within 1e-4 of 1.0.
-5. Output files exist and figures F1-F4 exist.
-6. Computes SHA-256 checksum of results/predictions.csv for exact reproducibility verification.
-7. Optionally cross-checks report.md existence and records checklist results in results/self_check.md.
-"""
+"""Stage 6: Automated self-check script covering all Section 9 requirements (dynamic for N=200)."""
 
 from __future__ import annotations
 
 import hashlib
-import json
 import sys
 from pathlib import Path
 
@@ -42,20 +31,23 @@ def sha256_file(path: Path) -> str:
 
 def run_self_check() -> bool:
     checks: list[tuple[str, bool, str]] = []
+    n_cell = config.N_PER_DATASET_POLARITY
+    n_total = config.TOTAL_TEXTS
+    n_cases = config.TOTAL_TEST_CASES
 
     # Check 1: selected_texts.csv structure & balance
     sel = pd.read_csv(config.SELECTED_TEXTS_PATH, encoding="utf-8")
     counts = sel.groupby(["dataset", "gold"]).size().to_dict()
     expected = {
-        ("tweeteval", "positive"): 10,
-        ("tweeteval", "negative"): 10,
-        ("realworld", "positive"): 10,
-        ("realworld", "negative"): 10,
+        ("tweeteval", "positive"): n_cell,
+        ("tweeteval", "negative"): n_cell,
+        ("realworld", "positive"): n_cell,
+        ("realworld", "negative"): n_cell,
     }
-    ok1 = len(sel) == 40 and counts == expected and sel["text"].nunique() == 40
+    ok1 = len(sel) == n_total and counts == expected and sel["text"].nunique() == n_total
     checks.append(
         (
-            "1. `data/selected_texts.csv` 恰 40 列（2 資料集 × 2 極性 × 10，無重複文本）",
+            f"1. `data/selected_texts.csv` 恰 {n_total} 列（2 資料集 × 2 極性 × {n_cell}，無重複文本）",
             ok1,
             f"rows={len(sel)}, counts={counts}, unique_texts={sel['text'].nunique()}",
         )
@@ -78,14 +70,14 @@ def run_self_check() -> bool:
         (
             "2. 無任何文本含 emoji、文字表情、@帳號、連結、hashtag 或個資模式",
             ok2,
-            "violations=0" if ok2 else f"violations={violations}",
+            "violations=0" if ok2 else f"violations={violations[:10]}",
         )
     )
 
-    # Check 3: test_cases.csv exactly 120 rows, 3 conditions differing ONLY by trailing emoji
+    # Check 3: test_cases.csv exact row count, 3 conditions differing ONLY by trailing emoji
     tc = pd.read_csv(config.TEST_CASES_PATH, keep_default_na=False, encoding="utf-8")
     tc_errors = []
-    if len(tc) != 120:
+    if len(tc) != n_cases:
         tc_errors.append(f"rows={len(tc)}")
     for tid, grp in tc.groupby("text_id"):
         if set(grp["condition"]) != {"original", "consistent", "conflicting"}:
@@ -103,7 +95,7 @@ def run_self_check() -> bool:
     ok3 = len(tc_errors) == 0
     checks.append(
         (
-            "3. `data/test_cases.csv` 恰 120 列，每則 3 版本僅差結尾半形空格與指定 emoji（😄/😠）",
+            f"3. `data/test_cases.csv` 恰 {n_cases} 列，每則 3 版本僅差結尾半形空格與指定 emoji（😄/😠）",
             ok3,
             f"rows={len(tc)}, unique_texts={tc['text_id'].nunique()}, errors={len(tc_errors)}",
         )
@@ -113,10 +105,10 @@ def run_self_check() -> bool:
     pred = pd.read_csv(config.PREDICTIONS_PATH, encoding="utf-8")
     prob_sums = pred["p_negative"] + pred["p_neutral"] + pred["p_positive"]
     max_err = float((prob_sums - 1.0).abs().max())
-    ok4 = len(pred) == 120 and max_err < 1e-4
+    ok4 = len(pred) == n_cases and max_err < 1e-4
     checks.append(
         (
-            "4. `results/predictions.csv` 恰 120 列，每列三類機率總和 ≈ 1（誤差 < 1e-4）",
+            f"4. `results/predictions.csv` 恰 {n_cases} 列，每列三類機率總和 ≈ 1（誤差 < 1e-4）",
             ok4,
             f"rows={len(pred)}, max_abs_error={max_err:.2e}",
         )
@@ -138,12 +130,13 @@ def run_self_check() -> bool:
         config.FIGURES_DIR / "F3_conflicting_behavior.png",
         config.FIGURES_DIR / "F4_sentiment_shift.png",
         config.ROOT_DIR / "demo" / "app.py",
+        config.ROOT_DIR / "demo" / "streamlit_app.py",
     ]
     missing = [str(p.relative_to(config.ROOT_DIR)) for p in required_files if not p.exists()]
     ok5 = len(missing) == 0
     checks.append(
         (
-            "5. 所有必要資料、推論表、統計檢定、案例研究、4 張圖表與 demo 腳本均已產出",
+            "5. 所有必要資料、推論表、統計檢定、案例研究、4 張圖表與雙 Demo 腳本均已產出",
             ok5,
             f"checked={len(required_files)}, missing={len(missing)}",
         )
@@ -159,7 +152,7 @@ def run_self_check() -> bool:
         )
     )
 
-    # Check 7: Verify no PII columns in raw/selected files
+    # Check 7: Verify no PII columns & Bluesky-only annotation sheet
     pii_cols = {"author", "handle", "did", "username", "url", "uri", "link", "email", "display_name"}
     pii_found = []
     for p in (
@@ -174,12 +167,14 @@ def run_self_check() -> bool:
             overlap = cols & pii_cols
             if overlap:
                 pii_found.append((p.name, sorted(overlap)))
-    ok7 = len(pii_found) == 0
+    ann_df = pd.read_csv(config.ANNOTATION_SHEET_PATH, encoding="utf-8-sig")
+    bsky_only = set(ann_df["source_platform"].unique()) == {"bluesky"}
+    ok7 = len(pii_found) == 0 and bsky_only
     checks.append(
         (
-            "7. 所有資料檔皆不含帳號、連結、DID、姓名等個資欄位",
+            "7. 所有資料檔皆不含個資欄位，且 `data/annotation_sheet.csv` 僅含 Bluesky 貼文",
             ok7,
-            "pii_columns_found=0" if ok7 else f"pii_found={pii_found}",
+            f"pii_columns_found={len(pii_found)}, annotation_rows={len(ann_df)}, platforms={sorted(ann_df['source_platform'].unique())}",
         )
     )
 

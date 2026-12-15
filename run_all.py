@@ -47,13 +47,13 @@ def main() -> None:
 
     if args.refetch:
         print("=== Stage 1A: Fetching candidate pools ===")
-        fetch_candidates.fetch_tweeteval_candidates(n_per_polarity=50)
-        fetch_candidates.fetch_bluesky_candidates(target_count=350)
+        fetch_candidates.fetch_tweeteval_candidates(n_per_polarity=140)
+        fetch_candidates.fetch_bluesky_candidates(target_count=1100, preserve_existing=True)
 
     print("=== Stage 1B: Building selected texts & checking annotation agreement ===")
     build_selected_texts.main()
 
-    print("=== Stage 2: Building 120 test cases ===")
+    print("=== Stage 2: Building 600 test cases ===")
     build_test_cases.build_test_cases()
 
     print("=== Stage 3: Running deterministic CPU sentiment inference ===")

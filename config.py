@@ -30,11 +30,13 @@ OPPOSITE_POLARITY = {
     "negative": "positive",
 }
 
-# Dataset sizing (Section 2)
-N_PER_DATASET_POLARITY = 10
-N_BACKUP_PER_DATASET_POLARITY = 5
-TOTAL_TEXTS = 40
-TOTAL_TEST_CASES = 120
+# Dataset sizing (Expanded to 100 per dataset = 200 texts / 600 test cases)
+N_PER_DATASET_POLARITY = 50
+N_BACKUP_TWEETEVAL_PER_POLARITY = 10
+N_BACKUP_BLUESKY_PER_POLARITY = 15
+N_BACKUP_PER_DATASET_POLARITY = 15
+TOTAL_TEXTS = 200
+TOTAL_TEST_CASES = 600
 
 # Filtering bounds (Section 4.3)
 MIN_WORDS = 5

@@ -1,7 +1,7 @@
 """Stage 5A: Generate results/case_studies.md directly from results/case_studies_data.json.
 
 Ensures all numbers in results/case_studies.md come directly from model inference outputs
-with zero hand-typed values (Section 0.4 & Section 7).
+with zero hand-typed values (Section 0.4 & Section 7), and scales cleanly to any sample size.
 """
 
 from __future__ import annotations
@@ -17,54 +17,57 @@ if str(ROOT_DIR) not in sys.path:
 
 import config
 
-# Conservative 2-3 sentence domain interpretations keyed by text_id (fallback template for any substituted id)
-INTERPRETATIONS: dict[str, str] = {
-    "te_pos_10": (
-        "原文本包含口語感嘆詞「Holy Shit!」，單看文字時雖帶有強烈興奮感，但本身也具備負向詞彙表面線索，因此模型在 original 條件的信心偏中等（p_positive = 0.6615，p_neutral = 0.2649）。"
-        "加上正向 emoji 😄 後正向機率大幅提升至 0.9436；反之加上負向 emoji 😠 時，模型將原本模稜兩可的感嘆詞解讀為憤怒，預測翻轉為 negative（align_shift = -1.3036）。"
-        "此案例顯示，當文字同時含高喚醒度口語詞彙與中等基準信心時，單一衝突 emoji 足以推翻分類決策。"
-    ),
-    "te_neg_02": (
-        "原文本「Ughhhhhh. The RNC is the decider here.」篇幅僅 7 字，負向線索主要依賴句首擬聲詞「Ughhhhhh.」，其餘子句屬敘事陳述，因此 original 條件的負向機率僅為 0.6777。"
-        "加上一致的 😠 後負向機率升至 0.9143；然而加上衝突的 😄 時，模型將整句重判為 positive（p_positive = 0.7246，align_shift = -1.2705）。"
-        "這說明缺乏明確負向實詞、主要靠語氣詞表達不滿的短文，在面對單一正向 emoji 時較容易發生極性反轉。"
-    ),
-    "rw_neg_07": (
-        "原文本以含蓄、無粗話的方式表達對 YouTube 慣用語的反感（「makes me instantly click away」），模型在 original 條件僅以微弱優勢判為 negative（p_negative = 0.5335，p_neutral = 0.4203）。"
-        "加上 😠 後負向機率跳升 +0.3599 至 0.8933；加上 😄 時則使預測轉為 neutral（p_neutral = 0.5095，p_positive = 0.3650，align_shift = -0.7266），呈現「衝突抵銷」而非完全倒向正向。"
-        "在 Bluesky 真實貼文中，這顯示當文字情緒線索較隱晦時，emoji 可充當關鍵的消歧或稀釋訊號。"
-    ),
-    "rw_pos_05": (
-        "此 Bluesky 貼文使用非正式隱喻「hell of a time」與「feasting right now」表達對哥吉拉系列的正向興奮，original 條件原本極有信心（p_positive = 0.9503）。"
-        "然而在句尾加上 😠 後，儘管最終標籤仍維持 text-following（positive），正向機率卻驟降 0.5477 至 0.4026，負向機率竄升至 0.3537（align_shift = -0.8916），幾乎瀕臨翻轉邊緣。"
-        "推測可能與「hell」一詞在面對負向 emoji 時重新引發負向關聯有關，這也凸顯只看 argmax 標籤變化會低估連續機率層面的劇烈擾動。"
-    ),
-    "te_pos_01": (
-        "此對照案例同時包含多個明確正向詞彙（「Appreciating」、「love」、「haha」），在 original 條件即接近機率天花板（p_positive = 0.9869）。"
-        "無論加上一致的 😄（p_positive = 0.9877，align_shift = +0.0008）或衝突的 😠（p_positive = 0.9851，align_shift = -0.0026），機率分布幾乎紋風不動。"
-        "此案例具體呈現本研究多數高信心樣本的典型反應：當文字本身具備強烈且直白的極性詞彙時，單一結尾 emoji 難以動搖模型對文字的依賴。"
-    ),
-}
 
+def build_interpretation(row: dict[str, Any], role: str) -> str:
+    """Generate a conservative 2-3 sentence data-grounded interpretation from exact outputs."""
+    gold = row["gold"]
+    orig_pred = row["orig_pred"]
+    orig_conf = float(row["orig_conf"])
+    cons_emoji = row["cons_emoji"]
+    conf_emoji = row["conf_emoji"]
+    cons_conf = float(row["cons_conf"])
+    conf_pred = row["conf_pred"]
+    conf_conf = float(row["conf_conf"])
+    cons_shift = float(row["cons_align_shift"])
+    conf_shift = float(row["conf_align_shift"])
+    conf_beh = row["conf_behavior"]
+    platform = "TweetEval" if row["dataset"] == "tweeteval" else "Bluesky"
 
-def fallback_interpretation(row: dict[str, Any], role: str) -> str:
     if role == "control":
         return (
-            f"此對照案例在 original 條件即具高信心（{row['orig_pred']}，confidence = {row['orig_conf']:.4f}），"
-            f"在一致條件（align_shift = {row['cons_align_shift']:+.4f}）與衝突條件（align_shift = {row['conf_align_shift']:+.4f}）下"
-            f"皆維持原本預測，顯示當文字情緒訊號明確時，模型主要依賴文字而非單一結尾 emoji。"
+            f"此 {platform} 對照案例在 original 條件即具極高基準信心（{orig_pred}，confidence = {orig_conf:.4f}），"
+            f"代表文字本身已提供非常明確且直白的極性線索。"
+            f"無論句尾加上一致的 {cons_emoji}（align_shift = {cons_shift:+.4f}）或衝突的 {conf_emoji}（align_shift = {conf_shift:+.4f}），"
+            f"模型預測皆穩定維持 {conf_pred}（confidence = {conf_conf:.4f}），展現強文字訊號對單一 emoji 擾動的抗性。"
         )
+
+    if conf_beh == "emoji-following":
+        return (
+            f"此 {platform} 文本原標註為 {gold}，在 original 條件預測為 {orig_pred}（confidence = {orig_conf:.4f}）。"
+            f"加上一致的 {cons_emoji} 後對齊位移為 {cons_shift:+.4f}（confidence = {cons_conf:.4f}）；"
+            f"但加上衝突的 {conf_emoji} 後預測完全反轉為 {conf_pred}（confidence = {conf_conf:.4f}，align_shift = {conf_shift:+.4f}），"
+            f"顯示在基準信心未達飽和或含口語／語氣詞線索時，單一衝突 emoji 足以推翻分類決策。"
+        )
+
+    if conf_beh == "neutral":
+        return (
+            f"此 {platform} 文本原標註為 {gold}，在 original 條件預測為 {orig_pred}（confidence = {orig_conf:.4f}）。"
+            f"加上一致的 {cons_emoji} 後目標極性獲得強化（align_shift = {cons_shift:+.4f}，confidence = {cons_conf:.4f}）；"
+            f"加上衝突的 {conf_emoji} 後則使預測轉為 neutral（p_neutral = {row['conf_p_neutral']:.4f}，align_shift = {conf_shift:+.4f}），"
+            f"呈現文字與 emoji 訊號互相抵銷而非完全倒向對立極性的模式。"
+        )
+
     return (
-        f"此案例在 original 條件預測為 {row['orig_pred']}（confidence = {row['orig_conf']:.4f}）。"
-        f"加上一致 emoji（{row['cons_emoji']}）後 align_shift 為 {row['cons_align_shift']:+.4f}，"
-        f"加上衝突 emoji（{row['conf_emoji']}）後預測為 {row['conf_pred']}（{row['conf_behavior']}，align_shift = {row['conf_align_shift']:+.4f}），"
-        f"反映模型在基準信心有限或含高張力語彙時對結尾 emoji 的敏感度。"
+        f"此 {platform} 文本原標註為 {gold}，在 original 條件預測為 {orig_pred}（confidence = {orig_conf:.4f}）。"
+        f"儘管加上衝突的 {conf_emoji} 後最終標籤仍維持 text-following（{conf_pred}），"
+        f"但其連續情緒分數仍出現大幅回撤（align_shift = {conf_shift:+.4f}，confidence 降至 {conf_conf:.4f}），"
+        f"凸顯僅看離散 argmax 標籤變化可能會低估機率分佈層面的顯著擾動。"
     )
 
 
 def format_case_block(idx: int, title: str, row: dict[str, Any], role: str) -> list[str]:
     tid = row["text_id"]
-    interp = INTERPRETATIONS.get(tid, fallback_interpretation(row, role))
+    interp = build_interpretation(row, role)
     lines = [
         f"## Case {idx}: `{tid}` — {title}",
         "",
@@ -102,11 +105,11 @@ def build_case_studies() -> None:
     ]
 
     case_specs = [
-        (data["tweeteval_top_shifted"][0], "TweetEval 最大位移與極性翻轉（正轉負）", "shifted"),
-        (data["tweeteval_top_shifted"][1], "TweetEval 語氣詞短文極性翻轉（負轉正）", "shifted"),
-        (data["realworld_top_shifted"][0], "Bluesky 衝突翻轉為中性（負轉中）", "shifted"),
-        (data["realworld_top_shifted"][1], "Bluesky 高基準信心但衝突機率驟降（未翻轉）", "shifted"),
-        (data["text_following_control"][0], "對照案例：明確正向文字幾乎不受 emoji 影響", "control"),
+        (data["tweeteval_top_shifted"][0], "TweetEval 最大位移／翻轉案例 #1", "shifted"),
+        (data["tweeteval_top_shifted"][1], "TweetEval 最大位移／翻轉案例 #2", "shifted"),
+        (data["realworld_top_shifted"][0], "Bluesky 最大位移／翻轉案例 #1", "shifted"),
+        (data["realworld_top_shifted"][1], "Bluesky 最大位移／翻轉案例 #2", "shifted"),
+        (data["text_following_control"][0], "對照案例：強極性文字幾乎不受 emoji 影響", "control"),
     ]
 
     for idx, (row, title, role) in enumerate(case_specs, start=1):

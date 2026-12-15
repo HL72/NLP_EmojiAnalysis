@@ -9,8 +9,8 @@ python run_all.py
 ```
 
 此指令將依序執行：
-1. `src/build_selected_texts.py`：讀取已鎖定的匿名候選池與審查決策，產出 `data/selected_texts.csv`（40 列）、`data/backup_texts.csv`（20 列）與 `data/annotation_sheet.csv`（並於組員填妥人工標註後自動計算 Cohen's kappa 及依候補遞補）。
-2. `src/build_test_cases.py`：建立 120 筆測試案例 `data/test_cases.csv` 並進行嚴格程式斷言檢查。
+1. `src/build_selected_texts.py`：讀取已鎖定的匿名候選池與審查決策，產出 `data/selected_texts.csv`（200 列：TweetEval 100 ＋ Bluesky 100）、`data/backup_texts.csv`（50 列）與僅含 Bluesky 130 則之盲測標註表 `data/annotation_sheet.csv`（組員填妥後自動計算 Cohen's kappa 並篩選具共識之正負各 50 則）。
+2. `src/build_test_cases.py`：建立 600 筆測試案例 `data/test_cases.csv` 並進行嚴格程式斷言檢查。
 3. `src/run_inference.py`：以固定種子與決定性 CPU 模式執行本機推論，輸出 `results/predictions.csv`、`results/predictions_wide.csv` 與 `results/run_metadata.json`。
 4. `src/analyze.py`：執行 RQ1–RQ4 統計分析、敏感度分析與天花板效應檢查，輸出 `results/summary_metrics.csv` 與 `results/stats_tests.md`。
 5. `src/plot_figures.py`：產出 4 張英文標籤圖表（`results/figures/F1`–`F4`）。
@@ -20,16 +20,27 @@ python run_all.py
 
 > 若需重新自 Hugging Face 與 Bluesky 公開 API 擷取候選池，可加 `--refetch`（注意：Bluesky 公開 feed 為即時串流，重新擷取將改變候選池，請僅於全新資料蒐集時使用）。
 
-## 組員雙人標註驗證流程（Section 4.4）
+## 組員雙人標註驗證流程（僅標註 Bluesky）
 
-1. 開啟 `data/annotation_sheet.csv`，由兩位組員**獨立**於 `annotator_1`、`annotator_2` 欄位填入 `positive` 或 `negative`（至少填寫 `dataset == realworld` 的 20 則 Bluesky 貼文，亦可全 40 則皆填）。
-2. 存檔後執行 `python run_all.py`。腳本會自動計算 Cohen's kappa、標記不一致項目、自 `data/backup_texts.csv` 依序遞補（完全不參考模型預測），並更新所有推論結果、統計檢定、圖表與 `report.md`。
+TweetEval 100 則沿用基準原標籤（`tweeteval_gold`），**不需人工重標**。四位組員可直接使用 Streamlit 的 **「Bluesky 資料標註」**分頁完成獨立雙人盲測標註：
+
+- **分工配置（共 130 則隨機打亂之 Bluesky 貼文，已隱藏初步極性與模型預測）**：
+  - **組員 A**：標註整份 Bluesky **第 1–130 則（130 則）** → 對應 `annotator_1`
+  - **組員 B**：標註 **第 1–20 則（20 則）** → 對應 `annotator_2`
+  - **組員 C**：標註 **第 21–40 則（20 則）** → 對應 `annotator_2`
+  - **組員 D**：標註 **第 41–130 則（90 則）** → 對應 `annotator_2`
+- **三種標籤**：
+  - `positive`：明確正向
+  - `negative`：明確負向（抱怨／批評／不滿）
+  - `exclude`：中性、諷刺、語意不清或無法判斷
+- **自動回傳與合併**：組員點擊「暫存進度並回傳」或「確認完成並正式回傳」後，系統會先將個人結果寫入獨立檔案 `data/annotations/member_<A|B|C|D>.csv`（避免多人同時送出互相覆蓋），再自動合併更新 `data/annotation_sheet.csv`（並提供個人 CSV 備份下載）。
+- **重跑全流程**：四位組員回傳完成後（若透過 Streamlit Cloud 回傳至 GitHub，請先 `git pull` 同步最新 `data/annotation_sheet.csv`），執行 `python run_all.py` 即可自動計算三類與二元 Cohen's kappa、篩選共識正負各 50 則，並更新全套推論、統計、圖表與 `report.md`。
 
 ## 啟動本機 Live Demo（Gradio / Streamlit）
 
 本專案同時提供 **Gradio** 與 **Streamlit** 兩種本機互動網頁介面，兩者皆載入相同之鎖定模型與前處理規則，並排比較 **Original**、**+ 😄**、**+ 😠** 與 **+ Custom Emoji** 四種版本的三類機率及情緒分數 $S = p_{\text{positive}} - p_{\text{negative}}$：
 
-### 方式 A：Streamlit（含互動測試＋40 則實驗結果與 F1–F4 圖表檢視）
+### 方式 A：Streamlit（含 Live Demo、Study Results & Figures 與 Bluesky 資料標註三分頁）
 
 ```bash
 streamlit run demo/streamlit_app.py
@@ -60,6 +71,16 @@ python demo/app.py
    - **Branch**：`main`
    - **Main file path**：`demo/streamlit_app.py`
 4. 點擊 **Deploy!**。Streamlit Community Cloud 會自動優先讀取 `demo/requirements.txt`（輕量 CPU 版 PyTorch，避免 CUDA 套件超量）與 `.streamlit/config.toml`，建置完成後即產生公開網址 `https://<app-name>.streamlit.app`。
+5. **啟用組員標註自動寫回 GitHub（重要）**：
+   - 於 GitHub **Settings → Developer settings → Personal access tokens → Fine-grained tokens** 建立 Token，僅授權此儲存庫（`HL72/NLP_EmojiAnalysis`）的 **Contents: Read and write** 權限。
+   - 進入 Streamlit Community Cloud 該 App 的 **Settings → Secrets**，貼上以下內容（範本見 `.streamlit/secrets.toml.example`）：
+     ```toml
+     [github]
+     token = "github_pat_你的Token"
+     repo = "HL72/NLP_EmojiAnalysis"
+     branch = "main"
+     ```
+   - 儲存後，組員於「Bluesky 資料標註」分頁按下回傳即會自動 commit 至 `data/annotations/member_<X>.csv` 與 `data/annotation_sheet.csv`。
 
 ## 目錄結構
 
@@ -70,11 +91,14 @@ python demo/app.py
 ├── requirements.txt              # 鎖定套件版本
 ├── report.md                     # 繁體中文研究報告（由腳本自動填入全部數值）
 ├── .streamlit/
-│   └── config.toml               # Streamlit Community Cloud 主題與伺服器設定
+│   ├── config.toml               # Streamlit Community Cloud 主題與伺服器設定
+│   └── secrets.toml.example      # GitHub 自動回傳 Token 設定範本
 ├── demo/
 │   ├── app.py                    # 本機 Gradio 互動介面
 │   ├── requirements.txt          # Streamlit Cloud 專用輕量 CPU 依賴清單
-│   └── streamlit_app.py          # Streamlit 互動介面（支援本機與雲端部署）
+│   ├── streamlit_app.py          # Streamlit 互動介面（Live Demo / Results / Bluesky 資料標註）
+│   ├── annotate_page.py          # Bluesky 四位組員單題盲測標註分頁
+│   └── annotation_storage.py     # 分工切分、GitHub API 同步與自動合併邏輯
 ├── src/
 │   ├── utils.py                  # 共用篩選條件與模型卡前處理函式
 │   ├── fetch_candidates.py       # Stage 1A：擷取 TweetEval 與 Bluesky 匿名候選池

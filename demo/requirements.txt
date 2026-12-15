@@ -7,3 +7,4 @@ streamlit>=1.45.0
 pandas>=2.2.0
 numpy>=1.26.0
 emoji>=2.14.0
+requests>=2.31.0
