@@ -138,11 +138,11 @@ def analyze_text(base_text: str, custom_emoji: str):
 
 def build_demo() -> gr.Blocks:
     examples = [
-        ["30 Min into the Westworld-Finale and I’m already like Holy Shit!", "😂"],
-        ["Ughhhhhh. The RNC is the decider here.", "😢"],
-        ["“And honestly” is the phrase that makes me instantly click away from a YouTube video in 2026.", "🙄"],
-        ["It’s a hell of a time to be a Godzilla fan, we are feasting right now", "🔥"],
-        ["Appreciating Bob Dylan right now. I love my dad haha", "💔"],
+        ["Future of Tipp football looking bright.", "😂"],
+        ['I WANT TO GO SEE THE MOVIE "LOVING"', "😢"],
+        ["Ordered my moms Hanukkah gift this morning!", "🙄"],
+        ["It's my birthday, so I ordered two Discworld books and got a manicure.", "🔥"],
+        ["Nerve reawakening itch is so fucking bad oh my god", "💔"],
     ]
 
     with gr.Blocks(title="Do Emojis Change AI's Sentiment Predictions?") as demo:

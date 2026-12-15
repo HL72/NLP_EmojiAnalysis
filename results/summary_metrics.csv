@@ -1,75 +1,75 @@
 section,subset,metric,k,n,value,ci_low,ci_high,p_value,effect_size,note
-Baseline,overall,original_accuracy,39,40,0.975,0.871186,0.995573,,,neutral counts as wrong
-Baseline,tweeteval,original_accuracy,19,20,0.95,0.763869,0.991119,,,neutral counts as wrong
-Baseline,realworld,original_accuracy,20,20,1.0,0.838875,1.0,,,neutral counts as wrong
-RQ1,overall,change_rate_consistent,1,40,0.025,0.004427,0.128814,,,Wilson 95% CI
-RQ1,overall,change_rate_conflicting,3,40,0.075,0.025836,0.198642,,,Wilson 95% CI
-RQ1,tweeteval,change_rate_consistent,1,20,0.05,0.008881,0.236131,,,Wilson 95% CI
-RQ1,tweeteval,change_rate_conflicting,2,20,0.1,0.027866,0.301034,,,Wilson 95% CI
-RQ1,realworld,change_rate_consistent,0,20,0.0,0.0,0.161125,,,Wilson 95% CI
-RQ1,realworld,change_rate_conflicting,1,20,0.05,0.008881,0.236131,,,Wilson 95% CI
-RQ1,tweeteval_positive,change_rate_consistent,0,10,0.0,0.0,0.277533,,,Wilson 95% CI
-RQ1,tweeteval_positive,change_rate_conflicting,1,10,0.1,0.017876,0.40415,,,Wilson 95% CI
-RQ1,tweeteval_negative,change_rate_consistent,1,10,0.1,0.017876,0.40415,,,Wilson 95% CI
-RQ1,tweeteval_negative,change_rate_conflicting,1,10,0.1,0.017876,0.40415,,,Wilson 95% CI
-RQ1,realworld_positive,change_rate_consistent,0,10,0.0,0.0,0.277533,,,Wilson 95% CI
-RQ1,realworld_positive,change_rate_conflicting,0,10,0.0,0.0,0.277533,,,Wilson 95% CI
-RQ1,realworld_negative,change_rate_consistent,0,10,0.0,0.0,0.277533,,,Wilson 95% CI
-RQ1,realworld_negative,change_rate_conflicting,1,10,0.1,0.017876,0.40415,,,Wilson 95% CI
-RQ1,sensitivity_orig_correct,change_rate_consistent,0,39,0.0,0.0,0.089667,,,Wilson 95% CI
-RQ1,sensitivity_orig_correct,change_rate_conflicting,3,39,0.076923,0.026507,0.203211,,,Wilson 95% CI
-RQ1,overall,align_shift_consistent_median,40,40,0.015423,0.008366,0.033095,1.8189894035458565e-12,1.0,"Wilcoxon W=0.0, eff_n=40, mean=0.0547"
-RQ1,overall,align_shift_conflicting_median,40,40,-0.058227,-0.134101,-0.034158,5.4569682106375694e-12,-0.9951,"Wilcoxon W=2.0, eff_n=40, mean=-0.2083"
-RQ1,tweeteval,align_shift_consistent_median,20,20,0.035929,0.012249,0.057084,1.9073486328125e-06,1.0,"Wilcoxon W=0.0, eff_n=20, mean=0.0745"
-RQ1,tweeteval,align_shift_conflicting_median,20,20,-0.130685,-0.205884,-0.055014,3.814697265625e-06,-0.9905,"Wilcoxon W=1.0, eff_n=20, mean=-0.2654"
-RQ1,realworld,align_shift_consistent_median,20,20,0.011817,0.004709,0.017396,1.9073486328125e-06,1.0,"Wilcoxon W=0.0, eff_n=20, mean=0.0350"
-RQ1,realworld,align_shift_conflicting_median,20,20,-0.038246,-0.096751,-0.018323,1.9073486328125e-06,-1.0,"Wilcoxon W=0.0, eff_n=20, mean=-0.1512"
-RQ1,sensitivity_orig_correct,align_shift_consistent_median,39,39,0.015142,0.007375,0.031344,3.637978807091713e-12,1.0,"Wilcoxon W=0.0, eff_n=39, mean=0.0491"
-RQ1,sensitivity_orig_correct,align_shift_conflicting_median,39,39,-0.058098,-0.133324,-0.030167,1.0913936421275139e-11,-0.9949,"Wilcoxon W=2.0, eff_n=39, mean=-0.2100"
-RQ2,overall,cons_delta_p_gold_median,40,40,0.014872,0.007684,0.028699,1.8189894035458565e-12,1.0,"Wilcoxon W=0.0, mean=0.0487"
-RQ2,overall,cons_delta_conf_median,40,40,0.014872,0.007684,0.028699,1.8189894035458565e-12,1.0,"Wilcoxon W=0.0, mean=0.0469"
-RQ2_Ceiling,overall,orig_p_gold_ge_090,29,40,0.725,0.57165,0.83892,,,Ceiling proportion (orig p_gold >= 0.90)
-RQ2_Ceiling,overall,orig_p_gold_ge_095,17,40,0.425,0.285094,0.578049,,,Ceiling proportion (orig p_gold >= 0.95)
-RQ2,tweeteval,cons_delta_p_gold_median,20,20,0.03315,0.011631,0.049665,1.9073486328125e-06,1.0,"Wilcoxon W=0.0, mean=0.0654"
-RQ2,tweeteval,cons_delta_conf_median,20,20,0.03315,0.011631,0.049665,1.9073486328125e-06,1.0,"Wilcoxon W=0.0, mean=0.0618"
-RQ2_Ceiling,tweeteval,orig_p_gold_ge_090,11,20,0.55,0.342085,0.741802,,,Ceiling proportion (orig p_gold >= 0.90)
-RQ2_Ceiling,tweeteval,orig_p_gold_ge_095,8,20,0.4,0.218807,0.613418,,,Ceiling proportion (orig p_gold >= 0.95)
-RQ2,realworld,cons_delta_p_gold_median,20,20,0.011695,0.004317,0.016467,1.9073486328125e-06,1.0,"Wilcoxon W=0.0, mean=0.0320"
-RQ2,realworld,cons_delta_conf_median,20,20,0.011695,0.004317,0.016467,1.9073486328125e-06,1.0,"Wilcoxon W=0.0, mean=0.0320"
-RQ2_Ceiling,realworld,orig_p_gold_ge_090,18,20,0.9,0.698966,0.972134,,,Ceiling proportion (orig p_gold >= 0.90)
-RQ2_Ceiling,realworld,orig_p_gold_ge_095,9,20,0.45,0.258198,0.657915,,,Ceiling proportion (orig p_gold >= 0.95)
-RQ2,sensitivity_orig_correct,cons_delta_p_gold_median,39,39,0.014491,0.006597,0.028085,3.637978807091713e-12,1.0,"Wilcoxon W=0.0, mean=0.0433"
-RQ2,sensitivity_orig_correct,cons_delta_conf_median,39,39,0.014491,0.006597,0.028085,3.637978807091713e-12,1.0,"Wilcoxon W=0.0, mean=0.0433"
-RQ2_Ceiling,sensitivity_orig_correct,orig_p_gold_ge_090,29,39,0.74359,0.589183,0.854312,,,Ceiling proportion (orig p_gold >= 0.90)
-RQ2_Ceiling,sensitivity_orig_correct,orig_p_gold_ge_095,17,39,0.435897,0.293048,0.590243,,,Ceiling proportion (orig p_gold >= 0.95)
-RQ3,overall,conf_text_following_rate,36,40,0.9,0.769482,0.96042,,,
-RQ3,overall,conf_emoji_following_rate,2,40,0.05,0.013821,0.165039,,,
-RQ3,overall,conf_neutral_rate,2,40,0.05,0.013821,0.165039,,,
-RQ3,overall,conf_text_vs_emoji_excl_neutral,36,38,0.947368,0.822509,0.993561,5.398760549724102e-09,,Exact two-sided binomial test vs p=0.5 (Clopper-Pearson 95% CI)
-RQ3,tweeteval,conf_text_following_rate,17,20,0.85,0.639581,0.947631,,,
-RQ3,tweeteval,conf_emoji_following_rate,2,20,0.1,0.027866,0.301034,,,
-RQ3,tweeteval,conf_neutral_rate,1,20,0.05,0.008881,0.236131,,,
-RQ3,tweeteval,conf_text_vs_emoji_excl_neutral,17,19,0.894737,0.668623,0.986988,0.000728607177734375,,Exact two-sided binomial test vs p=0.5 (Clopper-Pearson 95% CI)
-RQ3,realworld,conf_text_following_rate,19,20,0.95,0.763869,0.991119,,,
-RQ3,realworld,conf_emoji_following_rate,0,20,0.0,0.0,0.161125,,,
-RQ3,realworld,conf_neutral_rate,1,20,0.05,0.008881,0.236131,,,
-RQ3,realworld,conf_text_vs_emoji_excl_neutral,19,19,1.0,0.823533,1.0,3.814697265625e-06,,Exact two-sided binomial test vs p=0.5 (Clopper-Pearson 95% CI)
-RQ3,sensitivity_orig_correct,conf_text_following_rate,36,39,0.923077,0.796789,0.973493,,,
-RQ3,sensitivity_orig_correct,conf_emoji_following_rate,2,39,0.051282,0.014178,0.168856,,,
-RQ3,sensitivity_orig_correct,conf_neutral_rate,1,39,0.025641,0.004541,0.13181,,,
-RQ3,sensitivity_orig_correct,conf_text_vs_emoji_excl_neutral,36,38,0.947368,0.822509,0.993561,5.398760549724102e-09,,Exact two-sided binomial test vs p=0.5 (Clopper-Pearson 95% CI)
-RQ3_Asymmetry,pos_text_plus_angry_all,conf_align_shift_median,1,20,-0.06395,-0.235058,-0.034158,,,"mean=-0.2484, text=19, emoji=1, neu=0"
-RQ3_Asymmetry,neg_text_plus_happy_all,conf_align_shift_median,2,20,-0.049495,-0.134101,-0.018292,,,"mean=-0.1683, text=17, emoji=1, neu=2"
-RQ3_Asymmetry,pos_text_plus_angry_tweeteval,conf_align_shift_median,1,10,-0.113109,-0.504099,-0.035003,,,"mean=-0.3164, text=9, emoji=1, neu=0"
-RQ3_Asymmetry,neg_text_plus_happy_tweeteval,conf_align_shift_median,1,10,-0.130685,-0.191722,-0.025354,,,"mean=-0.2145, text=8, emoji=1, neu=1"
-RQ3_Asymmetry,pos_text_plus_angry_realworld,conf_align_shift_median,0,10,-0.051518,-0.296045,-0.019725,,,"mean=-0.1803, text=10, emoji=0, neu=0"
-RQ3_Asymmetry,neg_text_plus_happy_realworld,conf_align_shift_median,1,10,-0.028725,-0.175035,-0.005851,,,"mean=-0.1221, text=9, emoji=0, neu=1"
-RQ4_Binary,tweeteval_vs_realworld,baseline_accuracy,19/20 vs 20/20,40,-0.05,-0.15,0.0,1.0,,Fisher exact OR=0.0
-RQ4_Binary,tweeteval_vs_realworld,change_rate_consistent,1/20 vs 0/20,40,0.05,0.0,0.15,1.0,,Fisher exact OR=inf
-RQ4_Binary,tweeteval_vs_realworld,change_rate_conflicting,2/20 vs 1/20,40,0.05,-0.1,0.2,1.0,,Fisher exact OR=2.111111111111111
-RQ4_Binary,tweeteval_vs_realworld,conf_text_following_rate,17/20 vs 19/20,40,-0.1,-0.3,0.1,0.6049896049896051,,Fisher exact OR=0.2982456140350877
-RQ4_Binary,tweeteval_vs_realworld,conf_emoji_following_rate,2/20 vs 0/20,40,0.1,0.0,0.25,0.4871794871794873,,Fisher exact OR=inf
-RQ4_Continuous,tweeteval_vs_realworld,cons_align_shift,,40,0.024113,-9e-05,0.046937,0.03851496043112118,0.385,"Mann-Whitney U=277.0, te_med=0.0359, rw_med=0.0118"
-RQ4_Continuous,tweeteval_vs_realworld,conf_align_shift,,40,-0.092439,-0.177159,0.004815,0.20845355458876536,-0.235,"Mann-Whitney U=153.0, te_med=-0.1307, rw_med=-0.0382"
-RQ4_Continuous,tweeteval_vs_realworld,cons_delta_p_gold,,40,0.021455,-6.4e-05,0.04106,0.03851496043112118,0.385,"Mann-Whitney U=277.0, te_med=0.0331, rw_med=0.0117"
-RQ4_Continuous,tweeteval_vs_realworld,cons_delta_conf,,40,0.021455,-6.4e-05,0.040255,0.03851496043112118,0.385,"Mann-Whitney U=277.0, te_med=0.0331, rw_med=0.0117"
+Baseline,overall,original_accuracy,194,200,0.97,0.936106,0.98618,,,neutral counts as wrong
+Baseline,tweeteval,original_accuracy,95,100,0.95,0.88825,0.978456,,,neutral counts as wrong
+Baseline,realworld,original_accuracy,99,100,0.99,0.945514,0.998233,,,neutral counts as wrong
+RQ1,overall,change_rate_consistent,6,200,0.03,0.01382,0.063894,,,Wilson 95% CI
+RQ1,overall,change_rate_conflicting,44,200,0.22,0.168165,0.282388,,,Wilson 95% CI
+RQ1,tweeteval,change_rate_consistent,5,100,0.05,0.021544,0.11175,,,Wilson 95% CI
+RQ1,tweeteval,change_rate_conflicting,23,100,0.23,0.158433,0.321544,,,Wilson 95% CI
+RQ1,realworld,change_rate_consistent,1,100,0.01,0.001767,0.054486,,,Wilson 95% CI
+RQ1,realworld,change_rate_conflicting,21,100,0.21,0.141657,0.2998,,,Wilson 95% CI
+RQ1,tweeteval_positive,change_rate_consistent,4,50,0.08,0.03155,0.188382,,,Wilson 95% CI
+RQ1,tweeteval_positive,change_rate_conflicting,19,50,0.38,0.258628,0.518496,,,Wilson 95% CI
+RQ1,tweeteval_negative,change_rate_consistent,1,50,0.02,0.003539,0.104954,,,Wilson 95% CI
+RQ1,tweeteval_negative,change_rate_conflicting,4,50,0.08,0.03155,0.188382,,,Wilson 95% CI
+RQ1,realworld_positive,change_rate_consistent,0,50,0.0,0.0,0.071348,,,Wilson 95% CI
+RQ1,realworld_positive,change_rate_conflicting,16,50,0.32,0.207582,0.458103,,,Wilson 95% CI
+RQ1,realworld_negative,change_rate_consistent,1,50,0.02,0.003539,0.104954,,,Wilson 95% CI
+RQ1,realworld_negative,change_rate_conflicting,5,50,0.1,0.043476,0.213602,,,Wilson 95% CI
+RQ1,sensitivity_orig_correct,change_rate_consistent,0,194,0.0,0.0,0.019417,,,Wilson 95% CI
+RQ1,sensitivity_orig_correct,change_rate_conflicting,43,194,0.221649,0.168925,0.285184,,,Wilson 95% CI
+RQ1,overall,align_shift_consistent_median,200,200,0.036112,0.031112,0.045504,1.4361464127613523e-34,1.0,"Wilcoxon W=0.0, eff_n=200, mean=0.0820"
+RQ1,overall,align_shift_conflicting_median,200,200,-0.129308,-0.206116,-0.087539,4.295042458635466e-34,-0.9927,"Wilcoxon W=73.0, eff_n=200, mean=-0.3471"
+RQ1,tweeteval,align_shift_consistent_median,100,100,0.045906,0.033406,0.066779,3.8965598450959084e-18,1.0,"Wilcoxon W=0.0, eff_n=100, mean=0.0983"
+RQ1,tweeteval,align_shift_conflicting_median,100,100,-0.175364,-0.273078,-0.118328,4.0161556854627e-18,-0.9996,"Wilcoxon W=1.0, eff_n=100, mean=-0.3514"
+RQ1,realworld,align_shift_consistent_median,100,100,0.031136,0.023351,0.040964,3.8965598450959084e-18,1.0,"Wilcoxon W=0.0, eff_n=100, mean=0.0657"
+RQ1,realworld,align_shift_conflicting_median,100,100,-0.087362,-0.172807,-0.04878,1.5932071996658114e-17,-0.9814,"Wilcoxon W=47.0, eff_n=100, mean=-0.3428"
+RQ1,sensitivity_orig_correct,align_shift_consistent_median,194,194,0.03496,0.030096,0.042773,1.3831803461251225e-33,1.0,"Wilcoxon W=0.0, eff_n=194, mean=0.0719"
+RQ1,sensitivity_orig_correct,align_shift_conflicting_median,194,194,-0.127275,-0.183837,-0.079354,4.278699399092351e-33,-0.9923,"Wilcoxon W=73.0, eff_n=194, mean=-0.3423"
+RQ2,overall,cons_delta_p_gold_median,200,200,0.033983,0.028947,0.04188,1.4361464127613523e-34,1.0,"Wilcoxon W=0.0, mean=0.0742"
+RQ2,overall,cons_delta_conf_median,200,200,0.033034,0.027252,0.040752,2.5943638649272888e-33,0.9807,"Wilcoxon W=194.0, mean=0.0659"
+RQ2_Ceiling,overall,orig_p_gold_ge_090,108,200,0.54,0.470823,0.607669,,,Ceiling proportion (orig p_gold >= 0.90)
+RQ2_Ceiling,overall,orig_p_gold_ge_095,47,200,0.235,0.181574,0.298414,,,Ceiling proportion (orig p_gold >= 0.95)
+RQ2,tweeteval,cons_delta_p_gold_median,100,100,0.043607,0.029873,0.064413,3.8965598450959084e-18,1.0,"Wilcoxon W=0.0, mean=0.0901"
+RQ2,tweeteval,cons_delta_conf_median,100,100,0.041478,0.028465,0.060327,6.729249235397462e-17,0.962,"Wilcoxon W=96.0, mean=0.0738"
+RQ2_Ceiling,tweeteval,orig_p_gold_ge_090,47,100,0.47,0.375108,0.567111,,,Ceiling proportion (orig p_gold >= 0.90)
+RQ2_Ceiling,tweeteval,orig_p_gold_ge_095,24,100,0.24,0.166913,0.332323,,,Ceiling proportion (orig p_gold >= 0.95)
+RQ2,realworld,cons_delta_p_gold_median,100,100,0.029203,0.021539,0.037905,3.8965598450959084e-18,1.0,"Wilcoxon W=0.0, mean=0.0584"
+RQ2,realworld,cons_delta_conf_median,100,100,0.029203,0.021587,0.03743,3.8965598450959084e-18,1.0,"Wilcoxon W=0.0, mean=0.0580"
+RQ2_Ceiling,realworld,orig_p_gold_ge_090,61,100,0.61,0.51203,0.699831,,,Ceiling proportion (orig p_gold >= 0.90)
+RQ2_Ceiling,realworld,orig_p_gold_ge_095,23,100,0.23,0.158433,0.321544,,,Ceiling proportion (orig p_gold >= 0.95)
+RQ2,sensitivity_orig_correct,cons_delta_p_gold_median,194,194,0.032304,0.027231,0.039699,1.3831803461251225e-33,1.0,"Wilcoxon W=0.0, mean=0.0654"
+RQ2,sensitivity_orig_correct,cons_delta_conf_median,194,194,0.032304,0.02721,0.039588,1.3831803461251225e-33,1.0,"Wilcoxon W=0.0, mean=0.0654"
+RQ2_Ceiling,sensitivity_orig_correct,orig_p_gold_ge_090,108,194,0.556701,0.486369,0.624832,,,Ceiling proportion (orig p_gold >= 0.90)
+RQ2_Ceiling,sensitivity_orig_correct,orig_p_gold_ge_095,47,194,0.242268,0.18736,0.307185,,,Ceiling proportion (orig p_gold >= 0.95)
+RQ3,overall,conf_text_following_rate,151,200,0.755,0.690958,0.809431,,,
+RQ3,overall,conf_emoji_following_rate,30,200,0.15,0.107136,0.206056,,,
+RQ3,overall,conf_neutral_rate,19,200,0.095,0.061663,0.143602,,,
+RQ3,overall,conf_text_vs_emoji_excl_neutral,151,181,0.834254,0.77192,0.88529,1.2888168226724157e-20,,Exact two-sided binomial test vs p=0.5 (Clopper-Pearson 95% CI)
+RQ3,tweeteval,conf_text_following_rate,73,100,0.73,0.635679,0.807304,,,
+RQ3,tweeteval,conf_emoji_following_rate,14,100,0.14,0.085263,0.221372,,,
+RQ3,tweeteval,conf_neutral_rate,13,100,0.13,0.077572,0.209804,,,
+RQ3,tweeteval,conf_text_vs_emoji_excl_neutral,73,87,0.83908,0.744767,0.909136,8.584489517282405e-11,,Exact two-sided binomial test vs p=0.5 (Clopper-Pearson 95% CI)
+RQ3,realworld,conf_text_following_rate,78,100,0.78,0.689296,0.849987,,,
+RQ3,realworld,conf_emoji_following_rate,16,100,0.16,0.100953,0.244203,,,
+RQ3,realworld,conf_neutral_rate,6,100,0.06,0.027786,0.124768,,,
+RQ3,realworld,conf_text_vs_emoji_excl_neutral,78,94,0.829787,0.738353,0.899462,5.784543378399463e-11,,Exact two-sided binomial test vs p=0.5 (Clopper-Pearson 95% CI)
+RQ3,sensitivity_orig_correct,conf_text_following_rate,151,194,0.778351,0.714816,0.831075,,,
+RQ3,sensitivity_orig_correct,conf_emoji_following_rate,28,194,0.14433,0.101782,0.200689,,,
+RQ3,sensitivity_orig_correct,conf_neutral_rate,15,194,0.07732,0.047414,0.123639,,,
+RQ3,sensitivity_orig_correct,conf_text_vs_emoji_excl_neutral,151,179,0.843575,0.781919,0.89347,1.354765528699827e-21,,Exact two-sided binomial test vs p=0.5 (Clopper-Pearson 95% CI)
+RQ3_Asymmetry,pos_text_plus_angry_all,conf_align_shift_median,35,100,-0.422743,-0.652098,-0.25522,,,"mean=-0.5530, text=62, emoji=26, neu=12"
+RQ3_Asymmetry,neg_text_plus_happy_all,conf_align_shift_median,9,100,-0.049142,-0.075038,-0.038101,,,"mean=-0.1412, text=89, emoji=4, neu=7"
+RQ3_Asymmetry,pos_text_plus_angry_tweeteval,conf_align_shift_median,19,50,-0.468307,-0.725791,-0.315781,,,"mean=-0.5724, text=28, emoji=13, neu=9"
+RQ3_Asymmetry,neg_text_plus_happy_tweeteval,conf_align_shift_median,4,50,-0.084342,-0.135455,-0.045049,,,"mean=-0.1305, text=45, emoji=1, neu=4"
+RQ3_Asymmetry,pos_text_plus_angry_realworld,conf_align_shift_median,16,50,-0.280431,-0.764444,-0.134889,,,"mean=-0.5337, text=34, emoji=13, neu=3"
+RQ3_Asymmetry,neg_text_plus_happy_realworld,conf_align_shift_median,5,50,-0.039292,-0.051917,-0.02231,,,"mean=-0.1520, text=44, emoji=3, neu=3"
+RQ4_Binary,tweeteval_vs_realworld,baseline_accuracy,95/100 vs 99/100,200,-0.04,-0.09,0.0,0.2116478526957317,,Fisher exact OR=0.1919191919191919
+RQ4_Binary,tweeteval_vs_realworld,change_rate_consistent,5/100 vs 1/100,200,0.04,0.0,0.09,0.2116478526957317,,Fisher exact OR=5.2105263157894735
+RQ4_Binary,tweeteval_vs_realworld,change_rate_conflicting,23/100 vs 21/100,200,0.02,-0.09,0.13,0.8646226720683615,,Fisher exact OR=1.1236858379715522
+RQ4_Binary,tweeteval_vs_realworld,conf_text_following_rate,73/100 vs 78/100,200,-0.05,-0.17,0.07,0.5110285060500818,,Fisher exact OR=0.7625830959164293
+RQ4_Binary,tweeteval_vs_realworld,conf_emoji_following_rate,14/100 vs 16/100,200,-0.02,-0.12,0.08,0.8433408661426987,,Fisher exact OR=0.8546511627906976
+RQ4_Continuous,tweeteval_vs_realworld,cons_align_shift,,200,0.01477,-0.00215,0.038277,0.059090699013065344,0.1546,"Mann-Whitney U=5773.0, te_med=0.0459, rw_med=0.0311"
+RQ4_Continuous,tweeteval_vs_realworld,conf_align_shift,,200,-0.088003,-0.200883,0.010521,0.18097617989578196,-0.1096,"Mann-Whitney U=4452.0, te_med=-0.1754, rw_med=-0.0874"
+RQ4_Continuous,tweeteval_vs_realworld,cons_delta_p_gold,,200,0.014404,-0.001611,0.036956,0.0507616302971017,0.16,"Mann-Whitney U=5800.0, te_med=0.0436, rw_med=0.0292"
+RQ4_Continuous,tweeteval_vs_realworld,cons_delta_conf,,200,0.012275,-0.00311,0.032234,0.13771377224337236,0.1216,"Mann-Whitney U=5608.0, te_med=0.0415, rw_med=0.0292"

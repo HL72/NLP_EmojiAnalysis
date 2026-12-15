@@ -9,7 +9,7 @@ python run_all.py
 ```
 
 此指令將依序執行：
-1. `src/build_selected_texts.py`：讀取已鎖定的匿名候選池與審查決策，產出 `data/selected_texts.csv`（200 列：TweetEval 100 ＋ Bluesky 100）、`data/backup_texts.csv`（50 列）與僅含 Bluesky 130 則之盲測標註表 `data/annotation_sheet.csv`（組員填妥後自動計算 Cohen's kappa 並篩選具共識之正負各 50 則）。
+1. `src/build_selected_texts.py`：讀取已鎖定的匿名候選池與審查決策，產出 `data/selected_texts.csv`（200 列：TweetEval 100 ＋ Bluesky 100）、`data/backup_texts.csv`（剩餘可用候補）與僅含 Bluesky 145 則之盲測標註表 `data/annotation_sheet.csv`（自動計算三類與二元 Cohen's kappa 並篩選具共識之正負各 50 則）。
 2. `src/build_test_cases.py`：建立 600 筆測試案例 `data/test_cases.csv` 並進行嚴格程式斷言檢查。
 3. `src/run_inference.py`：以固定種子與決定性 CPU 模式執行本機推論，輸出 `results/predictions.csv`、`results/predictions_wide.csv` 與 `results/run_metadata.json`。
 4. `src/analyze.py`：執行 RQ1–RQ4 統計分析、敏感度分析與天花板效應檢查，輸出 `results/summary_metrics.csv` 與 `results/stats_tests.md`。
@@ -24,11 +24,11 @@ python run_all.py
 
 TweetEval 100 則沿用基準原標籤（`tweeteval_gold`），**不需人工重標**。四位組員可直接使用 Streamlit 的 **「Bluesky 資料標註」**分頁完成獨立雙人盲測標註：
 
-- **分工配置（共 130 則隨機打亂之 Bluesky 貼文，已隱藏初步極性與模型預測）**：
-  - **組員 A**：標註整份 Bluesky **第 1–130 則（130 則）** → 對應 `annotator_1`
+- **分工配置（共 145 則隨機打亂之 Bluesky 貼文，含首輪 130 則＋補標 15 則，已隱藏初步極性與模型預測；已完成雙人標註，三類 kappa = 0.8067、二元 kappa = 0.9496）**：
+  - **組員 A**：標註整份 Bluesky **第 1–145 則（145 則）** → 對應 `annotator_1`
   - **組員 B**：標註 **第 1–20 則（20 則）** → 對應 `annotator_2`
   - **組員 C**：標註 **第 21–40 則（20 則）** → 對應 `annotator_2`
-  - **組員 D**：標註 **第 41–130 則（90 則）** → 對應 `annotator_2`
+  - **組員 D**：標註 **第 41–145 則（105 則）** → 對應 `annotator_2`
 - **三種標籤**：
   - `positive`：明確正向
   - `negative`：明確負向（抱怨／批評／不滿）
@@ -102,8 +102,8 @@ python demo/app.py
 ├── src/
 │   ├── utils.py                  # 共用篩選條件與模型卡前處理函式
 │   ├── fetch_candidates.py       # Stage 1A：擷取 TweetEval 與 Bluesky 匿名候選池
-│   ├── build_selected_texts.py   # Stage 1B：建置 40 則定案資料與雙人標註檢核
-│   ├── build_test_cases.py       # Stage 2：建置並驗證 120 筆測試案例
+│   ├── build_selected_texts.py   # Stage 1B：建置 200 則定案資料與雙人標註檢核
+│   ├── build_test_cases.py       # Stage 2：建置並驗證 600 筆測試案例
 │   ├── run_inference.py          # Stage 3：本機決定性 CPU 推論
 │   ├── analyze.py                # Stage 4A：RQ1–RQ4 統計分析與檢定
 │   ├── plot_figures.py           # Stage 4B：產生 F1–F4 圖表
@@ -112,14 +112,16 @@ python demo/app.py
 │   └── self_check.py             # Stage 6：第 9 節自動檢查
 ├── data/
 │   ├── raw/                      # 匿名候選池（不含個資）
+│   ├── annotations/              # 四位組員各自獨立之標註紀錄（A/B/C/D）
 │   ├── curation_decisions.json   # 逐則入選／候補／剔除理由
-│   ├── selected_texts.csv        # 40 則核心資料
-│   ├── backup_texts.csv          # 20 則候補資料（各組 5 則）
-│   ├── annotation_sheet.csv      # 供組員填寫之雙人標註表
-│   └── test_cases.csv            # 120 筆實驗案例
+│   ├── selected_texts.csv        # 200 則核心資料（2 資料集 × 2 極性 × 50）
+│   ├── backup_texts.csv          # 剩餘可用候補資料（36 列）
+│   ├── annotation_sheet.csv      # 145 則 Bluesky 雙人盲測標註表（已完成驗證）
+│   └── test_cases.csv            # 600 筆實驗案例
 └── results/
-    ├── predictions.csv           # 120 列長表
-    ├── predictions_wide.csv      # 40 列三版本並排寬表
+    ├── predictions.csv           # 600 列長表
+    ├── predictions_wide.csv      # 200 列三版本並排寬表
+    ├── annotation_agreement.json # Bluesky 雙人標註一致性統計（Cohen's kappa）
     ├── summary_metrics.csv       # 彙總指標表
     ├── stats_tests.md            # 完整統計檢定報告
     ├── case_studies.md           # 5 筆案例研究

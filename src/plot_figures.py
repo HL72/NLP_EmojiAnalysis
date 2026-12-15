@@ -164,7 +164,7 @@ def plot_f2_consistent_confidence(wide: pd.DataFrame) -> None:
                 zorder=2,
             )
             ax.errorbar(
-                i + 0.24,
+                i + 0.28,
                 med,
                 yerr=[[med - lo], [hi - med]],
                 fmt="D",
@@ -175,18 +175,20 @@ def plot_f2_consistent_confidence(wide: pd.DataFrame) -> None:
                 zorder=4,
             )
             ax.text(
-                i + 0.24,
-                hi + 0.015,
+                i + 0.28,
+                hi + 0.02,
                 f"Med: {med:+.3f}\n[{lo:+.3f}, {hi:+.3f}]",
-                fontsize=8.3,
+                fontsize=8.2,
                 va="bottom",
                 ha="center",
                 color="#1A202C",
+                bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor="none", alpha=0.85),
+                zorder=5,
             )
 
         ax.set_xticks([0, 1])
         ax.set_xticklabels([d[0] for d in datasets])
-        ax.set_xlim(-0.42, 1.65)
+        ax.set_xlim(-0.38, 1.72)
         ax.set_title(title, fontsize=11)
         ax.yaxis.grid(True, linestyle="--", alpha=0.35)
         ax.set_axisbelow(True)
@@ -271,15 +273,16 @@ def plot_f3_conflicting_behavior(wide: pd.DataFrame) -> None:
                 linewidth=0.8,
             )
             for xi, btm, h, k in zip(x, bottoms, heights_arr, counts):
-                if h >= 4.5:
+                if h >= 3.5:
                     txt_color = "white" if cat_key != "neutral" else "#1A202C"
+                    fsize = 8.8 if h >= 6.0 else 7.6
                     ax.text(
                         xi - 0.04,
                         btm + h / 2.0,
                         f"{h:.0f}% ({k})",
                         ha="center",
                         va="center",
-                        fontsize=8.8,
+                        fontsize=fsize,
                         fontweight="bold",
                         color=txt_color,
                     )
@@ -345,12 +348,19 @@ def plot_f4_sentiment_shift(wide: pd.DataFrame) -> None:
         n_panel = len(sub)
         ax.axhline(0.0, color="#718096", linestyle="--", linewidth=1.0, zorder=1)
 
-        # Pick at most 3 largest-shift flipped texts to annotate cleanly without label overlap
+        # Pick at most 3 largest-shift flipped texts and spread y-positions to avoid label overlap
         flipped_sub = sub[sub["cons_changed"] | sub["conf_changed"]].copy()
         flipped_sub["abs_shift"] = np.maximum(
             flipped_sub["cons_align_shift"].abs(), flipped_sub["conf_align_shift"].abs()
         )
-        annotate_ids = set(flipped_sub.sort_values("abs_shift", ascending=False).head(3)["text_id"])
+        top_ann = flipped_sub.sort_values("abs_shift", ascending=False).head(3).sort_values("conf_S")
+        ann_y_map: dict[str, float] = {}
+        min_gap = 0.12
+        prev_y = -1.15
+        for _, arow in top_ann.iterrows():
+            target_y = max(float(arow["conf_S"]), prev_y + min_gap)
+            ann_y_map[str(arow["text_id"])] = min(target_y, 1.02)
+            prev_y = ann_y_map[str(arow["text_id"])]
 
         for _, row in sub.iterrows():
             ys = [row["cons_S"], row["orig_S"], row["conf_S"]]
@@ -361,15 +371,19 @@ def plot_f4_sentiment_shift(wide: pd.DataFrame) -> None:
             ms = 3.8 if n_panel > 20 else 4.5
             z = 4 if flipped else 2
             ax.plot(x_pos, ys, marker="o", markersize=ms, color=color, alpha=alpha, linewidth=lw, zorder=z)
-            if row["text_id"] in annotate_ids:
+            if str(row["text_id"]) in ann_y_map:
+                y_txt = ann_y_map[str(row["text_id"])]
                 ax.annotate(
                     row["text_id"],
                     xy=(2, row["conf_S"]),
-                    xytext=(2.05, row["conf_S"]),
+                    xytext=(2.06, y_txt),
                     fontsize=7.8,
                     fontweight="bold",
                     color="#C53030",
                     va="center",
+                    arrowprops=dict(arrowstyle="-", color="#C53030", lw=0.6, alpha=0.65)
+                    if abs(y_txt - float(row["conf_S"])) > 0.04
+                    else None,
                 )
 
         meds, lo_errs, hi_errs = [], [], []

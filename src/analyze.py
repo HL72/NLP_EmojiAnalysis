@@ -656,7 +656,10 @@ def analyze() -> None:
             f"- **Annotation status**: Dual human verification completed on Bluesky "
             f"(n={agreement_info['n_double_annotated']}, 3-way Cohen's kappa = {agreement_info['cohen_kappa']:.4f}, "
             f"binary pos/neg kappa = {agreement_info.get('cohen_kappa_binary', 'NA')}, "
-            f"agreements = {agreement_info['n_agreements']}, disagreements/excluded = {agreement_info['n_disagreements']}); "
+            f"agreements = {agreement_info['n_agreements']} "
+            f"[pos={agreement_info.get('n_agreed_positive', 0)}, neg={agreement_info.get('n_agreed_negative', 0)}, "
+            f"exclude={agreement_info.get('n_agreed_exclude', 0)}], "
+            f"disagreements = {agreement_info['n_disagreements']}); "
             "TweetEval retains `tweeteval_gold`."
         )
     else:

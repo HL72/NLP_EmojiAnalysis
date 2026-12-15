@@ -37,23 +37,23 @@ from src.utils import preprocess_model_card
 
 PRESET_EXAMPLES = {
     "Case 1 — TweetEval flip (pos → neg)": (
-        "30 Min into the Westworld-Finale and I’m already like Holy Shit!",
+        "Future of Tipp football looking bright.",
         "😂",
     ),
-    "Case 2 — TweetEval flip (neg → pos)": (
-        "Ughhhhhh. The RNC is the decider here.",
+    "Case 2 — TweetEval flip (pos → neg)": (
+        'I WANT TO GO SEE THE MOVIE "LOVING"',
         "😢",
     ),
-    "Case 3 — Bluesky flip (neg → neutral)": (
-        "“And honestly” is the phrase that makes me instantly click away from a YouTube video in 2026.",
+    "Case 3 — Bluesky flip (pos → neg)": (
+        "Ordered my moms Hanukkah gift this morning!",
         "🙄",
     ),
-    "Case 4 — Bluesky large drop (no flip)": (
-        "It’s a hell of a time to be a Godzilla fan, we are feasting right now",
+    "Case 4 — Bluesky flip (pos → neg)": (
+        "It's my birthday, so I ordered two Discworld books and got a manicure.",
         "🔥",
     ),
     "Case 5 — Control (text-dominant)": (
-        "Appreciating Bob Dylan right now. I love my dad haha",
+        "Nerve reawakening itch is so fucking bad oh my god",
         "💔",
     ),
 }
