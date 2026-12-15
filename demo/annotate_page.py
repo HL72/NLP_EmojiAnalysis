@@ -1,10 +1,10 @@
-"""Streamlit tab for blind dual human annotation of the 130 Bluesky posts.
+"""Streamlit tab for blind dual human annotation of the Bluesky posts (145 rows incl. 15 supplemental).
 
 Single-item annotation workspace for members A, B, C, and D:
-- A: rows 1-130 (130 sentences) -> annotator_1
+- A: rows 1-145 (145 sentences) -> annotator_1
 - B: rows 1-20  (20 sentences)  -> annotator_2
 - C: rows 21-40 (20 sentences)  -> annotator_2
-- D: rows 41-130 (90 sentences) -> annotator_2
+- D: rows 41-145 (105 sentences) -> annotator_2
 """
 
 from __future__ import annotations

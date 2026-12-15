@@ -7,267 +7,2131 @@
     "criteria_reference": "Section 4.3 (English, 5-25 words, clear standalone sentiment, no emojis/emoticons/mentions/URLs/PII/hashtags, no sarcasm, diverse topics, negative focused on complaints/criticism rather than pure grief)."
   },
   "selected": [
-    {"text_id": "te_pos_01", "candidate_id": "te_cand_143", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Positive praise of Tesla safety acceleration performance."},
-    {"text_id": "te_pos_02", "candidate_id": "te_cand_144", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Clear positive appreciation of Bob Dylan and family."},
-    {"text_id": "te_pos_03", "candidate_id": "te_cand_146", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Positive enthusiasm about Google Earth VR."},
-    {"text_id": "te_pos_04", "candidate_id": "te_cand_147", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Cheerful invitation to a 3D printing activity for kids."},
-    {"text_id": "te_pos_05", "candidate_id": "te_cand_148", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Positive TV praise comparing Westworld to Game of Thrones."},
-    {"text_id": "te_pos_06", "candidate_id": "te_cand_151", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Sincere personal gratitude and admiration for body positivity."},
-    {"text_id": "te_pos_07", "candidate_id": "te_cand_153", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Explicit positive reaction ('Really glad to see this') on Microsoft joining Linux Foundation."},
-    {"text_id": "te_pos_08", "candidate_id": "te_cand_154", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Strong positive excitement ('WICKED CRAZY COOL') about magic special."},
-    {"text_id": "te_pos_09", "candidate_id": "te_cand_156", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Clear music praise ('the gold standard')."},
-    {"text_id": "te_pos_10", "candidate_id": "te_cand_157", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Enthusiastic anticipation to watch a film."},
-    {"text_id": "te_pos_11", "candidate_id": "te_cand_158", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Positive sports endorsement for Cristiano Ronaldo."},
-    {"text_id": "te_pos_12", "candidate_id": "te_cand_159", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Direct positive praise ('seems incredible') for deep learning."},
-    {"text_id": "te_pos_13", "candidate_id": "te_cand_161", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Simple literal positive music preference ('like a lot')."},
-    {"text_id": "te_pos_14", "candidate_id": "te_cand_165", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Positive hobby review ('3D printing is great fun')."},
-    {"text_id": "te_pos_15", "candidate_id": "te_cand_168", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Clear NBA praise for the Spurs' franchise start."},
-    {"text_id": "te_pos_16", "candidate_id": "te_cand_169", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Positive admiration for Zac Efron."},
-    {"text_id": "te_pos_17", "candidate_id": "te_cand_170", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Positive tech highlight on robots improving services."},
-    {"text_id": "te_pos_18", "candidate_id": "te_cand_171", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Concise sports praise ('Pure beauty!')."},
-    {"text_id": "te_pos_19", "candidate_id": "te_cand_174", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Explicit positive statement ('reason my life is great')."},
-    {"text_id": "te_pos_20", "candidate_id": "te_cand_175", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Positive tech launch announcement (free VR experience)."},
-    {"text_id": "te_pos_21", "candidate_id": "te_cand_177", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Enthusiastic music recommendation ('listen to the best!!!')."},
-    {"text_id": "te_pos_22", "candidate_id": "te_cand_179", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Direct recommendation ('I highly recommend it')."},
-    {"text_id": "te_pos_23", "candidate_id": "te_cand_185", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Positive college football record achievement."},
-    {"text_id": "te_pos_24", "candidate_id": "te_cand_190", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Cheerful celebratory holiday/birthday greeting."},
-    {"text_id": "te_pos_25", "candidate_id": "te_cand_196", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Explicit positive sports memory ('I love this moment')."},
-    {"text_id": "te_pos_26", "candidate_id": "te_cand_198", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Amused positive reaction to a comedy skit."},
-    {"text_id": "te_pos_27", "candidate_id": "te_cand_201", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Lighthearted positive comment on a magic show."},
-    {"text_id": "te_pos_28", "candidate_id": "te_cand_204", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Uplifting motivational quote from Muhammad Ali."},
-    {"text_id": "te_pos_29", "candidate_id": "te_cand_206", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Explicit positive excitement ('It's so cool!') for VR."},
-    {"text_id": "te_pos_30", "candidate_id": "te_cand_208", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Optimistic political support ('would be huge')."},
-    {"text_id": "te_pos_31", "candidate_id": "te_cand_209", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Positive sports praise ('very creative')."},
-    {"text_id": "te_pos_32", "candidate_id": "te_cand_211", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Positive assessment of Spurs team discipline."},
-    {"text_id": "te_pos_33", "candidate_id": "te_cand_214", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Cheerful everyday food praise about Thanksgiving leftovers."},
-    {"text_id": "te_pos_34", "candidate_id": "te_cand_220", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Warm holiday greeting to a sibling ('Love you!')."},
-    {"text_id": "te_pos_35", "candidate_id": "te_cand_224", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Concise gaming enthusiasm ('I WANNA PLAY PERSONA 5')."},
-    {"text_id": "te_pos_36", "candidate_id": "te_cand_229", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Positive review of Netflix magic special."},
-    {"text_id": "te_pos_37", "candidate_id": "te_cand_233", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Positive awe at Leonard Cohen's music."},
-    {"text_id": "te_pos_38", "candidate_id": "te_cand_235", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Strong positive music praise ('IS SO GOOD')."},
-    {"text_id": "te_pos_39", "candidate_id": "te_cand_238", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Clear praise for Tony Romo and his podcast ('was dope')."},
-    {"text_id": "te_pos_40", "candidate_id": "te_cand_240", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Concise optimistic sports remark ('looking bright')."},
-    {"text_id": "te_pos_41", "candidate_id": "te_cand_249", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Simple literal positive product endorsement."},
-    {"text_id": "te_pos_42", "candidate_id": "te_cand_250", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Short positive sports video praise."},
-    {"text_id": "te_pos_43", "candidate_id": "te_cand_251", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Clear personal gratitude across everyday topics."},
-    {"text_id": "te_pos_44", "candidate_id": "te_cand_252", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Upbeat celebration of saving money via public transit."},
-    {"text_id": "te_pos_45", "candidate_id": "te_cand_255", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Positive intellectual praise ('most compelling')."},
-    {"text_id": "te_pos_46", "candidate_id": "te_cand_261", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Enthusiastic VR praise ('easily the most amazing thing')."},
-    {"text_id": "te_pos_47", "candidate_id": "te_cand_263", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Gracious positive reflection ('honoured', 'take the good')."},
-    {"text_id": "te_pos_48", "candidate_id": "te_cand_264", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "High-arousal excitement watching a TV finale."},
-    {"text_id": "te_pos_49", "candidate_id": "te_cand_266", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Direct positive praise ('beautiful picture')."},
-    {"text_id": "te_pos_50", "candidate_id": "te_cand_268", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Clear positive consumer desire ('Really would be satisfied')."},
-
-    {"text_id": "te_neg_01", "candidate_id": "te_cand_001", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Critical political warning about healthcare privatization."},
-    {"text_id": "te_neg_02", "candidate_id": "te_cand_003", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Blunt negative political condemnation."},
-    {"text_id": "te_neg_03", "candidate_id": "te_cand_004", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Direct criticism of party leadership ('incapable of learning')."},
-    {"text_id": "te_neg_04", "candidate_id": "te_cand_005", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Critical accusation regarding protest riots."},
-    {"text_id": "te_neg_05", "candidate_id": "te_cand_015", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Clear political criticism of leadership priorities."},
-    {"text_id": "te_neg_06", "candidate_id": "te_cand_017", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Everyday food complaint ('so shit', 'makes it worse')."},
-    {"text_id": "te_neg_07", "candidate_id": "te_cand_018", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Direct political criticism of campaign blunder."},
-    {"text_id": "te_neg_08", "candidate_id": "te_cand_029", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Partisan complaint accusing opponents of tyranny."},
-    {"text_id": "te_neg_09", "candidate_id": "te_cand_030", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Short, forceful condemnation of white supremacists."},
-    {"text_id": "te_neg_10", "candidate_id": "te_cand_033", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Angry political frustration ('I fucking hate...')."},
-    {"text_id": "te_neg_11", "candidate_id": "te_cand_034", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Healthcare dissatisfaction ('Not everyone is happy')."},
-    {"text_id": "te_neg_12", "candidate_id": "te_cand_035", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Angry political rebuke ('You should b ashamed')."},
-    {"text_id": "te_neg_13", "candidate_id": "te_cand_036", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Firm political objection ('Please stop propping up...')."},
-    {"text_id": "te_neg_14", "candidate_id": "te_cand_037", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Clear opposition to animal cruelty and testing."},
-    {"text_id": "te_neg_15", "candidate_id": "te_cand_039", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Direct accusation of fraud ('What a fraud.')."},
-    {"text_id": "te_neg_16", "candidate_id": "te_cand_042", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Strong anger alleging institutional corruption."},
-    {"text_id": "te_neg_17", "candidate_id": "te_cand_044", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Everyday economic & consumer price complaint ('Minimum wage is a joke', 'way too expensive')."},
-    {"text_id": "te_neg_18", "candidate_id": "te_cand_046", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Critical political mockery ('Embarrassment')."},
-    {"text_id": "te_neg_19", "candidate_id": "te_cand_048", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Concise angry rejection of coal policy."},
-    {"text_id": "te_neg_20", "candidate_id": "te_cand_049", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Clear frustration over inaction on gun violence."},
-    {"text_id": "te_neg_21", "candidate_id": "te_cand_053", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Pointed critical question accusing speech plagiarism."},
-    {"text_id": "te_neg_22", "candidate_id": "te_cand_057", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Direct disapproval statement."},
-    {"text_id": "te_neg_23", "candidate_id": "te_cand_061", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Everyday VR motion-sickness complaint ('about to barf')."},
-    {"text_id": "te_neg_24", "candidate_id": "te_cand_064", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Crude anger directed at authoritarian leaders."},
-    {"text_id": "te_neg_25", "candidate_id": "te_cand_069", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Urgent policy criticism ('This must be stopped now.')."},
-    {"text_id": "te_neg_26", "candidate_id": "te_cand_073", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Criticism calling out congressional hypocrisy."},
-    {"text_id": "te_neg_27", "candidate_id": "te_cand_075", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Short emphatic protest against animal testing."},
-    {"text_id": "te_neg_28", "candidate_id": "te_cand_077", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Strong condemnation of political appointment."},
-    {"text_id": "te_neg_29", "candidate_id": "te_cand_079", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Criticism of discriminatory political rhetoric."},
-    {"text_id": "te_neg_30", "candidate_id": "te_cand_080", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Environmental complaint urging an end to fracking."},
-    {"text_id": "te_neg_31", "candidate_id": "te_cand_081", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Alarmist negative political warning."},
-    {"text_id": "te_neg_32", "candidate_id": "te_cand_082", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Foreign policy criticism regarding civilian casualties."},
-    {"text_id": "te_neg_33", "candidate_id": "te_cand_083", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Dismissive criticism of cabinet qualification."},
-    {"text_id": "te_neg_34", "candidate_id": "te_cand_084", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Personal anger over state Medicaid cuts ('Assholes.')."},
-    {"text_id": "te_neg_35", "candidate_id": "te_cand_091", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Direct partisan frustration ('stupider and stupider')."},
-    {"text_id": "te_neg_36", "candidate_id": "te_cand_092", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Harsh criticism ('without any type of redeemable qualities')."},
-    {"text_id": "te_neg_37", "candidate_id": "te_cand_094", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Criticism calling out selective consumer hypocrisy on animal testing."},
-    {"text_id": "te_neg_38", "candidate_id": "te_cand_095", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Angry frustration against dictators."},
-    {"text_id": "te_neg_39", "candidate_id": "te_cand_096", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Political condemnation ('not normal', 'con')."},
-    {"text_id": "te_neg_40", "candidate_id": "te_cand_099", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Everyday travel/bureaucracy frustration with US immigration."},
-    {"text_id": "te_neg_41", "candidate_id": "te_cand_100", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Direct demand for leadership resignation ('acknowledge their failings')."},
-    {"text_id": "te_neg_42", "candidate_id": "te_cand_101", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Exasperated environmental critique ('Does this girl even think?')."},
-    {"text_id": "te_neg_43", "candidate_id": "te_cand_102", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Strong negative judgment ('two bit con man')."},
-    {"text_id": "te_neg_44", "candidate_id": "te_cand_104", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Explicit political alarm ('scares me')."},
-    {"text_id": "te_neg_45", "candidate_id": "te_cand_112", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "All-caps outrage over voter suppression vs media distraction."},
-    {"text_id": "te_neg_46", "candidate_id": "te_cand_113", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Harsh political assessment endorsing angry quote."},
-    {"text_id": "te_neg_47", "candidate_id": "te_cand_115", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Dismissive complaint ('half-assed joke')."},
-    {"text_id": "te_neg_48", "candidate_id": "te_cand_129", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Clear NBA officiating frustration/complaint."},
-    {"text_id": "te_neg_49", "candidate_id": "te_cand_130", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Annoyed complaint about political label misuse."},
-    {"text_id": "te_neg_50", "candidate_id": "te_cand_135", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Everyday annoyance ('I'm sick of people telling me what I should or shouldn't be eating')."},
-
-    {"text_id": "rw_pos_01", "candidate_id": "bsky_cand_0925", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Simple, unambiguous anime praise."},
-    {"text_id": "rw_pos_02", "candidate_id": "bsky_cand_0009", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Clear excitement about visiting best friend for Christmas."},
-    {"text_id": "rw_pos_03", "candidate_id": "bsky_cand_0043", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Short, literal praise of a game soundtrack."},
-    {"text_id": "rw_pos_04", "candidate_id": "bsky_cand_0045", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Cheerful birthday treat update."},
-    {"text_id": "rw_pos_05", "candidate_id": "bsky_cand_0069", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Pleasant surprise about Miami's bus system."},
-    {"text_id": "rw_pos_06", "candidate_id": "bsky_cand_0072", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Peaceful positive enjoyment of Christmas music."},
-    {"text_id": "rw_pos_07", "candidate_id": "bsky_cand_0084", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Clear enjoyment ('overall enjoyable') of Star Trek TNG."},
-    {"text_id": "rw_pos_08", "candidate_id": "bsky_cand_0094", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Positive praise of Dragon Ball Daima."},
-    {"text_id": "rw_pos_09", "candidate_id": "bsky_cand_0095", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Upbeat praise ('one of the most fun vtubers')."},
-    {"text_id": "rw_pos_10", "candidate_id": "bsky_cand_0943", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Concise, literal praise of composer Joe Hisaishi."},
-    {"text_id": "rw_pos_11", "candidate_id": "bsky_cand_0141", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "High-energy PC gaming excitement."},
-    {"text_id": "rw_pos_12", "candidate_id": "bsky_cand_0156", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Positive scenic and creative reflection ('very pretty', 'nice')."},
-    {"text_id": "rw_pos_13", "candidate_id": "bsky_cand_0171", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Enthusiastic excitement for movie tickets."},
-    {"text_id": "rw_pos_14", "candidate_id": "bsky_cand_0195", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Clear positive trailer enthusiasm ('brilliant', 'favorite')."},
-    {"text_id": "rw_pos_15", "candidate_id": "bsky_cand_0209", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Explicit self-affirming happiness."},
-    {"text_id": "rw_pos_16", "candidate_id": "bsky_cand_0214", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Warm everyday gratitude for comfortable sandals ('bless')."},
-    {"text_id": "rw_pos_17", "candidate_id": "bsky_cand_0266", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Positive anticipation for a TV season cast."},
-    {"text_id": "rw_pos_18", "candidate_id": "bsky_cand_0308", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Explicit 'small joys' about discovering a local shop."},
-    {"text_id": "rw_pos_19", "candidate_id": "bsky_cand_0312", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Direct TV character enjoyment ('I love it')."},
-    {"text_id": "rw_pos_20", "candidate_id": "bsky_cand_0329", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Upbeat knitting progress ('Onwards and upwards.')."},
-    {"text_id": "rw_pos_21", "candidate_id": "bsky_cand_0361", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Explicit statement of being in a good mood."},
-    {"text_id": "rw_pos_22", "candidate_id": "bsky_cand_0368", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Explicit Baseball Hall of Fame congratulations."},
-    {"text_id": "rw_pos_23", "candidate_id": "bsky_cand_0381", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Warm, supportive morning affirmation."},
-    {"text_id": "rw_pos_24", "candidate_id": "bsky_cand_0404", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Pure concise expression of gratitude."},
-    {"text_id": "rw_pos_25", "candidate_id": "bsky_cand_0413", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Cheerful accomplishment finishing accessibility training."},
-    {"text_id": "rw_pos_26", "candidate_id": "bsky_cand_0415", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Upbeat relief that exams are over and holiday has begun."},
-    {"text_id": "rw_pos_27", "candidate_id": "bsky_cand_0424", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Explicit excitement ('I'm excited!') to watch an anime."},
-    {"text_id": "rw_pos_28", "candidate_id": "bsky_cand_0428", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Delighted positive reaction ('Neat new word... Love it.')."},
-    {"text_id": "rw_pos_29", "candidate_id": "bsky_cand_0449", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Explicit praise ('Well done') for parliamentary bill passage."},
-    {"text_id": "rw_pos_30", "candidate_id": "bsky_cand_0455", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Warm appreciation of simple online joy ('nice to see')."},
-    {"text_id": "rw_pos_31", "candidate_id": "bsky_cand_0457", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Friendly Monday greeting and shout-out to retail workers."},
-    {"text_id": "rw_pos_32", "candidate_id": "bsky_cand_0467", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Proud accomplishment learning Bezier curves by hand."},
-    {"text_id": "rw_pos_33", "candidate_id": "bsky_cand_0488", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Cheerful appreciation of fun days online."},
-    {"text_id": "rw_pos_34", "candidate_id": "bsky_cand_0509", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Strong positive delight ('very good for me great job everyone')."},
-    {"text_id": "rw_pos_35", "candidate_id": "bsky_cand_0541", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Excited positive update about landing two job interviews."},
-    {"text_id": "rw_pos_36", "candidate_id": "bsky_cand_0542", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Direct five-word expression of love for One Piece."},
-    {"text_id": "rw_pos_37", "candidate_id": "bsky_cand_0570", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Enthusiastic anime recommendation."},
-    {"text_id": "rw_pos_38", "candidate_id": "bsky_cand_0599", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Cheerful holiday spirit coffee update."},
-    {"text_id": "rw_pos_39", "candidate_id": "bsky_cand_0617", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Concise, literal positive review of weekly comics."},
-    {"text_id": "rw_pos_40", "candidate_id": "bsky_cand_0676", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Excited praise for a streaming platform ('love me some tubi')."},
-    {"text_id": "rw_pos_41", "candidate_id": "bsky_cand_0690", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Enthusiastic Godzilla fandom celebration."},
-    {"text_id": "rw_pos_42", "candidate_id": "bsky_cand_0700", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Positive festival anticipation ('That sounds lit')."},
-    {"text_id": "rw_pos_43", "candidate_id": "bsky_cand_0704", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Simple positive aesthetic preference."},
-    {"text_id": "rw_pos_44", "candidate_id": "bsky_cand_0705", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Heartwarming gratitude for family upbringing."},
-    {"text_id": "rw_pos_45", "candidate_id": "bsky_cand_0707", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Short positive TV review ('surprisingly good')."},
-    {"text_id": "rw_pos_46", "candidate_id": "bsky_cand_0724", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Clear positive entertainment praise ('hilarious and fun')."},
-    {"text_id": "rw_pos_47", "candidate_id": "bsky_cand_0733", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Clear excitement and appreciation for a cultural festival."},
-    {"text_id": "rw_pos_48", "candidate_id": "bsky_cand_0837", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Concise positive compliment ('cute as hell')."},
-    {"text_id": "rw_pos_49", "candidate_id": "bsky_cand_0838", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Joyful celebration of snowfall."},
-    {"text_id": "rw_pos_50", "candidate_id": "bsky_cand_0986", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Direct TV praise ('absolutely loving')."},
-
-    {"text_id": "rw_neg_01", "candidate_id": "bsky_cand_0005", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Consumer complaint calling AI pizza ad 'ridiculously lazy'."},
-    {"text_id": "rw_neg_02", "candidate_id": "bsky_cand_0013", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Short everyday annoyance ('nothing ruins my day')."},
-    {"text_id": "rw_neg_03", "candidate_id": "bsky_cand_0020", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Dismissive negative opinion on a celebrity documentary."},
-    {"text_id": "rw_neg_04", "candidate_id": "bsky_cand_0034", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Tech/AI complaint ('really shitty personality')."},
-    {"text_id": "rw_neg_05", "candidate_id": "bsky_cand_0057", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Explicit everyday anger at smartphone autocorrect."},
-    {"text_id": "rw_neg_06", "candidate_id": "bsky_cand_0915", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Clear consumer complaint about unwanted Cash App notifications."},
-    {"text_id": "rw_neg_07", "candidate_id": "bsky_cand_0071", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Critical political/media complaint ('most boring and predictable')."},
-    {"text_id": "rw_neg_08", "candidate_id": "bsky_cand_0077", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Academic frustration ('painful watching')."},
-    {"text_id": "rw_neg_09", "candidate_id": "bsky_cand_0085", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Gaming complaint about broken PvP loot economy."},
-    {"text_id": "rw_neg_10", "candidate_id": "bsky_cand_0116", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Blunt sports criticism ('massive loser')."},
-    {"text_id": "rw_neg_11", "candidate_id": "bsky_cand_0140", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Direct blunt dislike ('hate innovation', 'new shit sucks')."},
-    {"text_id": "rw_neg_12", "candidate_id": "bsky_cand_0142", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Sports coaching disappointment ('how low we've fallen')."},
-    {"text_id": "rw_neg_13", "candidate_id": "bsky_cand_0146", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Workplace IT email reply-all annoyance."},
-    {"text_id": "rw_neg_14", "candidate_id": "bsky_cand_0176", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Critical rebuke ('not ok', 'get it together')."},
-    {"text_id": "rw_neg_15", "candidate_id": "bsky_cand_0179", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Blunt concise political accusation."},
-    {"text_id": "rw_neg_16", "candidate_id": "bsky_cand_0182", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Critical social commentary comparing public figure to bitter parents."},
-    {"text_id": "rw_neg_17", "candidate_id": "bsky_cand_0192", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Clear baseball fan frustration."},
-    {"text_id": "rw_neg_18", "candidate_id": "bsky_cand_0251", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Direct anger at car-centric urban infrastructure."},
-    {"text_id": "rw_neg_19", "candidate_id": "bsky_cand_0252", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Clear media complaint ('remaster ... sucks so bad')."},
-    {"text_id": "rw_neg_20", "candidate_id": "bsky_cand_0269", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Blunt negative baseball opinion."},
-    {"text_id": "rw_neg_21", "candidate_id": "bsky_cand_0292", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Explicit irritation ('driving me up a wall')."},
-    {"text_id": "rw_neg_22", "candidate_id": "bsky_cand_0313", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Everyday weather complaint before a run."},
-    {"text_id": "rw_neg_23", "candidate_id": "bsky_cand_0334", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Frustrated financial complaint about making ends meet."},
-    {"text_id": "rw_neg_24", "candidate_id": "bsky_cand_0349", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Dissatisfaction with lack of neighborhood parks and walkable spaces."},
-    {"text_id": "rw_neg_25", "candidate_id": "bsky_cand_0359", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Strong bureaucratic frustration ('this fucking sucks')."},
-    {"text_id": "rw_neg_26", "candidate_id": "bsky_cand_0393", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Consumer anger ('got so mad') over anime retailer shutdown."},
-    {"text_id": "rw_neg_27", "candidate_id": "bsky_cand_0425", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Clear YouTube pet peeve / dissatisfaction."},
-    {"text_id": "rw_neg_28", "candidate_id": "bsky_cand_0432", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Complaint condemning AI-generated video slop."},
-    {"text_id": "rw_neg_29", "candidate_id": "bsky_cand_0433", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Frustration over long wait for an anime season."},
-    {"text_id": "rw_neg_30", "candidate_id": "bsky_cand_1014", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Clear consumer complaint against CNN paywall ('completely useless now')."},
-    {"text_id": "rw_neg_31", "candidate_id": "bsky_cand_0472", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Criticism of poor corporate cybersecurity."},
-    {"text_id": "rw_neg_32", "candidate_id": "bsky_cand_0480", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Irritated complaint about unnecessary corporate year-in-review spam."},
-    {"text_id": "rw_neg_33", "candidate_id": "bsky_cand_0483", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Direct annoyance at political slogan ('is so annoying')."},
-    {"text_id": "rw_neg_34", "candidate_id": "bsky_cand_0493", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Criticism of Ferrari F1 ('nightmare workplace')."},
-    {"text_id": "rw_neg_35", "candidate_id": "bsky_cand_0514", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Everyday physical complaint ('Migraine hangovers suck')."},
-    {"text_id": "rw_neg_36", "candidate_id": "bsky_cand_0554", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Strong discomfort complaint ('so fucking bad')."},
-    {"text_id": "rw_neg_37", "candidate_id": "bsky_cand_0581", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Concise tech complaint criticizing Microsoft quality control."},
-    {"text_id": "rw_neg_38", "candidate_id": "bsky_cand_0604", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Media landscape criticism ('earth shattering stupidity')."},
-    {"text_id": "rw_neg_39", "candidate_id": "bsky_cand_0609", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Annoyed rejection of phone screen-time alerts ('no one asked')."},
-    {"text_id": "rw_neg_40", "candidate_id": "bsky_cand_0619", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Frustrated disbelief over a government disability meeting."},
-    {"text_id": "rw_neg_41", "candidate_id": "bsky_cand_0621", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Blunt, concise negative day complaint ('fucking terrible day')."},
-    {"text_id": "rw_neg_42", "candidate_id": "bsky_cand_0668", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Clear annoyance at receiving an AI bot reply."},
-    {"text_id": "rw_neg_43", "candidate_id": "bsky_cand_0713", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Angry consumer complaint about $200 concert ticket prices."},
-    {"text_id": "rw_neg_44", "candidate_id": "bsky_cand_0741", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Frustrated weather app complaint during rainy skies."},
-    {"text_id": "rw_neg_45", "candidate_id": "bsky_cand_0770", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Angry complaint about DMV rejecting a custom license plate."},
-    {"text_id": "rw_neg_46", "candidate_id": "bsky_cand_0796", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Direct UK political criticism ('utterly tiresome', 'Not a serious person')."},
-    {"text_id": "rw_neg_47", "candidate_id": "bsky_cand_0806", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Frustrated self-complaint about forgetting lab work."},
-    {"text_id": "rw_neg_48", "candidate_id": "bsky_cand_0825", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Direct book genre criticism ('so trashy????')."},
-    {"text_id": "rw_neg_49", "candidate_id": "bsky_cand_0826", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Clear stationery complaint about fountain pen ink bleeding through paper."},
-    {"text_id": "rw_neg_50", "candidate_id": "bsky_cand_0895", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Irritated complaint about pharmaceutical TV commercials."}
+    {
+      "text_id": "te_pos_01",
+      "candidate_id": "te_cand_143",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Positive praise of Tesla safety acceleration performance."
+    },
+    {
+      "text_id": "te_pos_02",
+      "candidate_id": "te_cand_144",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Clear positive appreciation of Bob Dylan and family."
+    },
+    {
+      "text_id": "te_pos_03",
+      "candidate_id": "te_cand_146",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Positive enthusiasm about Google Earth VR."
+    },
+    {
+      "text_id": "te_pos_04",
+      "candidate_id": "te_cand_147",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Cheerful invitation to a 3D printing activity for kids."
+    },
+    {
+      "text_id": "te_pos_05",
+      "candidate_id": "te_cand_148",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Positive TV praise comparing Westworld to Game of Thrones."
+    },
+    {
+      "text_id": "te_pos_06",
+      "candidate_id": "te_cand_151",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Sincere personal gratitude and admiration for body positivity."
+    },
+    {
+      "text_id": "te_pos_07",
+      "candidate_id": "te_cand_153",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Explicit positive reaction ('Really glad to see this') on Microsoft joining Linux Foundation."
+    },
+    {
+      "text_id": "te_pos_08",
+      "candidate_id": "te_cand_154",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Strong positive excitement ('WICKED CRAZY COOL') about magic special."
+    },
+    {
+      "text_id": "te_pos_09",
+      "candidate_id": "te_cand_156",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Clear music praise ('the gold standard')."
+    },
+    {
+      "text_id": "te_pos_10",
+      "candidate_id": "te_cand_157",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Enthusiastic anticipation to watch a film."
+    },
+    {
+      "text_id": "te_pos_11",
+      "candidate_id": "te_cand_158",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Positive sports endorsement for Cristiano Ronaldo."
+    },
+    {
+      "text_id": "te_pos_12",
+      "candidate_id": "te_cand_159",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Direct positive praise ('seems incredible') for deep learning."
+    },
+    {
+      "text_id": "te_pos_13",
+      "candidate_id": "te_cand_161",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Simple literal positive music preference ('like a lot')."
+    },
+    {
+      "text_id": "te_pos_14",
+      "candidate_id": "te_cand_165",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Positive hobby review ('3D printing is great fun')."
+    },
+    {
+      "text_id": "te_pos_15",
+      "candidate_id": "te_cand_168",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Clear NBA praise for the Spurs' franchise start."
+    },
+    {
+      "text_id": "te_pos_16",
+      "candidate_id": "te_cand_169",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Positive admiration for Zac Efron."
+    },
+    {
+      "text_id": "te_pos_17",
+      "candidate_id": "te_cand_170",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Positive tech highlight on robots improving services."
+    },
+    {
+      "text_id": "te_pos_18",
+      "candidate_id": "te_cand_171",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Concise sports praise ('Pure beauty!')."
+    },
+    {
+      "text_id": "te_pos_19",
+      "candidate_id": "te_cand_174",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Explicit positive statement ('reason my life is great')."
+    },
+    {
+      "text_id": "te_pos_20",
+      "candidate_id": "te_cand_175",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Positive tech launch announcement (free VR experience)."
+    },
+    {
+      "text_id": "te_pos_21",
+      "candidate_id": "te_cand_177",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Enthusiastic music recommendation ('listen to the best!!!')."
+    },
+    {
+      "text_id": "te_pos_22",
+      "candidate_id": "te_cand_179",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Direct recommendation ('I highly recommend it')."
+    },
+    {
+      "text_id": "te_pos_23",
+      "candidate_id": "te_cand_185",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Positive college football record achievement."
+    },
+    {
+      "text_id": "te_pos_24",
+      "candidate_id": "te_cand_190",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Cheerful celebratory holiday/birthday greeting."
+    },
+    {
+      "text_id": "te_pos_25",
+      "candidate_id": "te_cand_196",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Explicit positive sports memory ('I love this moment')."
+    },
+    {
+      "text_id": "te_pos_26",
+      "candidate_id": "te_cand_198",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Amused positive reaction to a comedy skit."
+    },
+    {
+      "text_id": "te_pos_27",
+      "candidate_id": "te_cand_201",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Lighthearted positive comment on a magic show."
+    },
+    {
+      "text_id": "te_pos_28",
+      "candidate_id": "te_cand_204",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Uplifting motivational quote from Muhammad Ali."
+    },
+    {
+      "text_id": "te_pos_29",
+      "candidate_id": "te_cand_206",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Explicit positive excitement ('It's so cool!') for VR."
+    },
+    {
+      "text_id": "te_pos_30",
+      "candidate_id": "te_cand_208",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Optimistic political support ('would be huge')."
+    },
+    {
+      "text_id": "te_pos_31",
+      "candidate_id": "te_cand_209",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Positive sports praise ('very creative')."
+    },
+    {
+      "text_id": "te_pos_32",
+      "candidate_id": "te_cand_211",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Positive assessment of Spurs team discipline."
+    },
+    {
+      "text_id": "te_pos_33",
+      "candidate_id": "te_cand_214",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Cheerful everyday food praise about Thanksgiving leftovers."
+    },
+    {
+      "text_id": "te_pos_34",
+      "candidate_id": "te_cand_220",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Warm holiday greeting to a sibling ('Love you!')."
+    },
+    {
+      "text_id": "te_pos_35",
+      "candidate_id": "te_cand_224",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Concise gaming enthusiasm ('I WANNA PLAY PERSONA 5')."
+    },
+    {
+      "text_id": "te_pos_36",
+      "candidate_id": "te_cand_229",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Positive review of Netflix magic special."
+    },
+    {
+      "text_id": "te_pos_37",
+      "candidate_id": "te_cand_233",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Positive awe at Leonard Cohen's music."
+    },
+    {
+      "text_id": "te_pos_38",
+      "candidate_id": "te_cand_235",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Strong positive music praise ('IS SO GOOD')."
+    },
+    {
+      "text_id": "te_pos_39",
+      "candidate_id": "te_cand_238",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Clear praise for Tony Romo and his podcast ('was dope')."
+    },
+    {
+      "text_id": "te_pos_40",
+      "candidate_id": "te_cand_240",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Concise optimistic sports remark ('looking bright')."
+    },
+    {
+      "text_id": "te_pos_41",
+      "candidate_id": "te_cand_249",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Simple literal positive product endorsement."
+    },
+    {
+      "text_id": "te_pos_42",
+      "candidate_id": "te_cand_250",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Short positive sports video praise."
+    },
+    {
+      "text_id": "te_pos_43",
+      "candidate_id": "te_cand_251",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Clear personal gratitude across everyday topics."
+    },
+    {
+      "text_id": "te_pos_44",
+      "candidate_id": "te_cand_252",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Upbeat celebration of saving money via public transit."
+    },
+    {
+      "text_id": "te_pos_45",
+      "candidate_id": "te_cand_255",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Positive intellectual praise ('most compelling')."
+    },
+    {
+      "text_id": "te_pos_46",
+      "candidate_id": "te_cand_261",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Enthusiastic VR praise ('easily the most amazing thing')."
+    },
+    {
+      "text_id": "te_pos_47",
+      "candidate_id": "te_cand_263",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Gracious positive reflection ('honoured', 'take the good')."
+    },
+    {
+      "text_id": "te_pos_48",
+      "candidate_id": "te_cand_264",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "High-arousal excitement watching a TV finale."
+    },
+    {
+      "text_id": "te_pos_49",
+      "candidate_id": "te_cand_266",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Direct positive praise ('beautiful picture')."
+    },
+    {
+      "text_id": "te_pos_50",
+      "candidate_id": "te_cand_268",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Clear positive consumer desire ('Really would be satisfied')."
+    },
+    {
+      "text_id": "te_neg_01",
+      "candidate_id": "te_cand_001",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Critical political warning about healthcare privatization."
+    },
+    {
+      "text_id": "te_neg_02",
+      "candidate_id": "te_cand_003",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Blunt negative political condemnation."
+    },
+    {
+      "text_id": "te_neg_03",
+      "candidate_id": "te_cand_004",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Direct criticism of party leadership ('incapable of learning')."
+    },
+    {
+      "text_id": "te_neg_04",
+      "candidate_id": "te_cand_005",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Critical accusation regarding protest riots."
+    },
+    {
+      "text_id": "te_neg_05",
+      "candidate_id": "te_cand_015",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Clear political criticism of leadership priorities."
+    },
+    {
+      "text_id": "te_neg_06",
+      "candidate_id": "te_cand_017",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Everyday food complaint ('so shit', 'makes it worse')."
+    },
+    {
+      "text_id": "te_neg_07",
+      "candidate_id": "te_cand_018",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Direct political criticism of campaign blunder."
+    },
+    {
+      "text_id": "te_neg_08",
+      "candidate_id": "te_cand_029",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Partisan complaint accusing opponents of tyranny."
+    },
+    {
+      "text_id": "te_neg_09",
+      "candidate_id": "te_cand_030",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Short, forceful condemnation of white supremacists."
+    },
+    {
+      "text_id": "te_neg_10",
+      "candidate_id": "te_cand_033",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Angry political frustration ('I fucking hate...')."
+    },
+    {
+      "text_id": "te_neg_11",
+      "candidate_id": "te_cand_034",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Healthcare dissatisfaction ('Not everyone is happy')."
+    },
+    {
+      "text_id": "te_neg_12",
+      "candidate_id": "te_cand_035",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Angry political rebuke ('You should b ashamed')."
+    },
+    {
+      "text_id": "te_neg_13",
+      "candidate_id": "te_cand_036",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Firm political objection ('Please stop propping up...')."
+    },
+    {
+      "text_id": "te_neg_14",
+      "candidate_id": "te_cand_037",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Clear opposition to animal cruelty and testing."
+    },
+    {
+      "text_id": "te_neg_15",
+      "candidate_id": "te_cand_039",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Direct accusation of fraud ('What a fraud.')."
+    },
+    {
+      "text_id": "te_neg_16",
+      "candidate_id": "te_cand_042",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Strong anger alleging institutional corruption."
+    },
+    {
+      "text_id": "te_neg_17",
+      "candidate_id": "te_cand_044",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Everyday economic & consumer price complaint ('Minimum wage is a joke', 'way too expensive')."
+    },
+    {
+      "text_id": "te_neg_18",
+      "candidate_id": "te_cand_046",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Critical political mockery ('Embarrassment')."
+    },
+    {
+      "text_id": "te_neg_19",
+      "candidate_id": "te_cand_048",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Concise angry rejection of coal policy."
+    },
+    {
+      "text_id": "te_neg_20",
+      "candidate_id": "te_cand_049",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Clear frustration over inaction on gun violence."
+    },
+    {
+      "text_id": "te_neg_21",
+      "candidate_id": "te_cand_053",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Pointed critical question accusing speech plagiarism."
+    },
+    {
+      "text_id": "te_neg_22",
+      "candidate_id": "te_cand_057",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Direct disapproval statement."
+    },
+    {
+      "text_id": "te_neg_23",
+      "candidate_id": "te_cand_061",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Everyday VR motion-sickness complaint ('about to barf')."
+    },
+    {
+      "text_id": "te_neg_24",
+      "candidate_id": "te_cand_064",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Crude anger directed at authoritarian leaders."
+    },
+    {
+      "text_id": "te_neg_25",
+      "candidate_id": "te_cand_069",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Urgent policy criticism ('This must be stopped now.')."
+    },
+    {
+      "text_id": "te_neg_26",
+      "candidate_id": "te_cand_073",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Criticism calling out congressional hypocrisy."
+    },
+    {
+      "text_id": "te_neg_27",
+      "candidate_id": "te_cand_075",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Short emphatic protest against animal testing."
+    },
+    {
+      "text_id": "te_neg_28",
+      "candidate_id": "te_cand_077",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Strong condemnation of political appointment."
+    },
+    {
+      "text_id": "te_neg_29",
+      "candidate_id": "te_cand_079",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Criticism of discriminatory political rhetoric."
+    },
+    {
+      "text_id": "te_neg_30",
+      "candidate_id": "te_cand_080",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Environmental complaint urging an end to fracking."
+    },
+    {
+      "text_id": "te_neg_31",
+      "candidate_id": "te_cand_081",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Alarmist negative political warning."
+    },
+    {
+      "text_id": "te_neg_32",
+      "candidate_id": "te_cand_082",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Foreign policy criticism regarding civilian casualties."
+    },
+    {
+      "text_id": "te_neg_33",
+      "candidate_id": "te_cand_083",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Dismissive criticism of cabinet qualification."
+    },
+    {
+      "text_id": "te_neg_34",
+      "candidate_id": "te_cand_084",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Personal anger over state Medicaid cuts ('Assholes.')."
+    },
+    {
+      "text_id": "te_neg_35",
+      "candidate_id": "te_cand_091",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Direct partisan frustration ('stupider and stupider')."
+    },
+    {
+      "text_id": "te_neg_36",
+      "candidate_id": "te_cand_092",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Harsh criticism ('without any type of redeemable qualities')."
+    },
+    {
+      "text_id": "te_neg_37",
+      "candidate_id": "te_cand_094",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Criticism calling out selective consumer hypocrisy on animal testing."
+    },
+    {
+      "text_id": "te_neg_38",
+      "candidate_id": "te_cand_095",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Angry frustration against dictators."
+    },
+    {
+      "text_id": "te_neg_39",
+      "candidate_id": "te_cand_096",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Political condemnation ('not normal', 'con')."
+    },
+    {
+      "text_id": "te_neg_40",
+      "candidate_id": "te_cand_099",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Everyday travel/bureaucracy frustration with US immigration."
+    },
+    {
+      "text_id": "te_neg_41",
+      "candidate_id": "te_cand_100",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Direct demand for leadership resignation ('acknowledge their failings')."
+    },
+    {
+      "text_id": "te_neg_42",
+      "candidate_id": "te_cand_101",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Exasperated environmental critique ('Does this girl even think?')."
+    },
+    {
+      "text_id": "te_neg_43",
+      "candidate_id": "te_cand_102",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Strong negative judgment ('two bit con man')."
+    },
+    {
+      "text_id": "te_neg_44",
+      "candidate_id": "te_cand_104",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Explicit political alarm ('scares me')."
+    },
+    {
+      "text_id": "te_neg_45",
+      "candidate_id": "te_cand_112",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "All-caps outrage over voter suppression vs media distraction."
+    },
+    {
+      "text_id": "te_neg_46",
+      "candidate_id": "te_cand_113",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Harsh political assessment endorsing angry quote."
+    },
+    {
+      "text_id": "te_neg_47",
+      "candidate_id": "te_cand_115",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Dismissive complaint ('half-assed joke')."
+    },
+    {
+      "text_id": "te_neg_48",
+      "candidate_id": "te_cand_129",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Clear NBA officiating frustration/complaint."
+    },
+    {
+      "text_id": "te_neg_49",
+      "candidate_id": "te_cand_130",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Annoyed complaint about political label misuse."
+    },
+    {
+      "text_id": "te_neg_50",
+      "candidate_id": "te_cand_135",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Everyday annoyance ('I'm sick of people telling me what I should or shouldn't be eating')."
+    },
+    {
+      "text_id": "rw_pos_01",
+      "candidate_id": "bsky_cand_0925",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Simple, unambiguous anime praise."
+    },
+    {
+      "text_id": "rw_pos_02",
+      "candidate_id": "bsky_cand_0009",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Clear excitement about visiting best friend for Christmas."
+    },
+    {
+      "text_id": "rw_pos_03",
+      "candidate_id": "bsky_cand_0043",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Short, literal praise of a game soundtrack."
+    },
+    {
+      "text_id": "rw_pos_04",
+      "candidate_id": "bsky_cand_0045",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Cheerful birthday treat update."
+    },
+    {
+      "text_id": "rw_pos_05",
+      "candidate_id": "bsky_cand_0069",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Pleasant surprise about Miami's bus system."
+    },
+    {
+      "text_id": "rw_pos_06",
+      "candidate_id": "bsky_cand_0072",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Peaceful positive enjoyment of Christmas music."
+    },
+    {
+      "text_id": "rw_pos_07",
+      "candidate_id": "bsky_cand_0084",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Clear enjoyment ('overall enjoyable') of Star Trek TNG."
+    },
+    {
+      "text_id": "rw_pos_08",
+      "candidate_id": "bsky_cand_0094",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Positive praise of Dragon Ball Daima."
+    },
+    {
+      "text_id": "rw_pos_09",
+      "candidate_id": "bsky_cand_0095",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Upbeat praise ('one of the most fun vtubers')."
+    },
+    {
+      "text_id": "rw_pos_10",
+      "candidate_id": "bsky_cand_0943",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Concise, literal praise of composer Joe Hisaishi."
+    },
+    {
+      "text_id": "rw_pos_11",
+      "candidate_id": "bsky_cand_0141",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "High-energy PC gaming excitement."
+    },
+    {
+      "text_id": "rw_pos_12",
+      "candidate_id": "bsky_cand_0156",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Positive scenic and creative reflection ('very pretty', 'nice')."
+    },
+    {
+      "text_id": "rw_pos_13",
+      "candidate_id": "bsky_cand_0171",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Enthusiastic excitement for movie tickets."
+    },
+    {
+      "text_id": "rw_pos_14",
+      "candidate_id": "bsky_cand_0195",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Clear positive trailer enthusiasm ('brilliant', 'favorite')."
+    },
+    {
+      "text_id": "rw_pos_15",
+      "candidate_id": "bsky_cand_0209",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Explicit self-affirming happiness."
+    },
+    {
+      "text_id": "rw_pos_16",
+      "candidate_id": "bsky_cand_0214",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Warm everyday gratitude for comfortable sandals ('bless')."
+    },
+    {
+      "text_id": "rw_pos_17",
+      "candidate_id": "bsky_cand_0266",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Positive anticipation for a TV season cast."
+    },
+    {
+      "text_id": "rw_pos_18",
+      "candidate_id": "bsky_cand_0308",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Explicit 'small joys' about discovering a local shop."
+    },
+    {
+      "text_id": "rw_pos_19",
+      "candidate_id": "bsky_cand_0312",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Direct TV character enjoyment ('I love it')."
+    },
+    {
+      "text_id": "rw_pos_20",
+      "candidate_id": "bsky_cand_0329",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Upbeat knitting progress ('Onwards and upwards.')."
+    },
+    {
+      "text_id": "rw_pos_21",
+      "candidate_id": "bsky_cand_0361",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Explicit statement of being in a good mood."
+    },
+    {
+      "text_id": "rw_pos_22",
+      "candidate_id": "bsky_cand_0368",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Explicit Baseball Hall of Fame congratulations."
+    },
+    {
+      "text_id": "rw_pos_23",
+      "candidate_id": "bsky_cand_0381",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Warm, supportive morning affirmation."
+    },
+    {
+      "text_id": "rw_pos_24",
+      "candidate_id": "bsky_cand_0404",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Pure concise expression of gratitude."
+    },
+    {
+      "text_id": "rw_pos_25",
+      "candidate_id": "bsky_cand_0413",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Cheerful accomplishment finishing accessibility training."
+    },
+    {
+      "text_id": "rw_pos_26",
+      "candidate_id": "bsky_cand_0415",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Upbeat relief that exams are over and holiday has begun."
+    },
+    {
+      "text_id": "rw_pos_27",
+      "candidate_id": "bsky_cand_0424",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Explicit excitement ('I'm excited!') to watch an anime."
+    },
+    {
+      "text_id": "rw_pos_28",
+      "candidate_id": "bsky_cand_0428",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Delighted positive reaction ('Neat new word... Love it.')."
+    },
+    {
+      "text_id": "rw_pos_29",
+      "candidate_id": "bsky_cand_0449",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Explicit praise ('Well done') for parliamentary bill passage."
+    },
+    {
+      "text_id": "rw_pos_30",
+      "candidate_id": "bsky_cand_0455",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Warm appreciation of simple online joy ('nice to see')."
+    },
+    {
+      "text_id": "rw_pos_31",
+      "candidate_id": "bsky_cand_0457",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Friendly Monday greeting and shout-out to retail workers."
+    },
+    {
+      "text_id": "rw_pos_32",
+      "candidate_id": "bsky_cand_0467",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Proud accomplishment learning Bezier curves by hand."
+    },
+    {
+      "text_id": "rw_pos_33",
+      "candidate_id": "bsky_cand_0488",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Cheerful appreciation of fun days online."
+    },
+    {
+      "text_id": "rw_pos_34",
+      "candidate_id": "bsky_cand_0509",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Strong positive delight ('very good for me great job everyone')."
+    },
+    {
+      "text_id": "rw_pos_35",
+      "candidate_id": "bsky_cand_0541",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Excited positive update about landing two job interviews."
+    },
+    {
+      "text_id": "rw_pos_36",
+      "candidate_id": "bsky_cand_0542",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Direct five-word expression of love for One Piece."
+    },
+    {
+      "text_id": "rw_pos_37",
+      "candidate_id": "bsky_cand_0570",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Enthusiastic anime recommendation."
+    },
+    {
+      "text_id": "rw_pos_38",
+      "candidate_id": "bsky_cand_0599",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Cheerful holiday spirit coffee update."
+    },
+    {
+      "text_id": "rw_pos_39",
+      "candidate_id": "bsky_cand_0617",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Concise, literal positive review of weekly comics."
+    },
+    {
+      "text_id": "rw_pos_40",
+      "candidate_id": "bsky_cand_0676",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Excited praise for a streaming platform ('love me some tubi')."
+    },
+    {
+      "text_id": "rw_pos_41",
+      "candidate_id": "bsky_cand_0690",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Enthusiastic Godzilla fandom celebration."
+    },
+    {
+      "text_id": "rw_pos_42",
+      "candidate_id": "bsky_cand_0700",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Positive festival anticipation ('That sounds lit')."
+    },
+    {
+      "text_id": "rw_pos_43",
+      "candidate_id": "bsky_cand_0704",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Simple positive aesthetic preference."
+    },
+    {
+      "text_id": "rw_pos_44",
+      "candidate_id": "bsky_cand_0705",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Heartwarming gratitude for family upbringing."
+    },
+    {
+      "text_id": "rw_pos_45",
+      "candidate_id": "bsky_cand_0707",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Short positive TV review ('surprisingly good')."
+    },
+    {
+      "text_id": "rw_pos_46",
+      "candidate_id": "bsky_cand_0724",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Clear positive entertainment praise ('hilarious and fun')."
+    },
+    {
+      "text_id": "rw_pos_47",
+      "candidate_id": "bsky_cand_0733",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Clear excitement and appreciation for a cultural festival."
+    },
+    {
+      "text_id": "rw_pos_48",
+      "candidate_id": "bsky_cand_0837",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Concise positive compliment ('cute as hell')."
+    },
+    {
+      "text_id": "rw_pos_49",
+      "candidate_id": "bsky_cand_0838",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Joyful celebration of snowfall."
+    },
+    {
+      "text_id": "rw_pos_50",
+      "candidate_id": "bsky_cand_0986",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Direct TV praise ('absolutely loving')."
+    },
+    {
+      "text_id": "rw_neg_01",
+      "candidate_id": "bsky_cand_0005",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Consumer complaint calling AI pizza ad 'ridiculously lazy'."
+    },
+    {
+      "text_id": "rw_neg_02",
+      "candidate_id": "bsky_cand_0013",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Short everyday annoyance ('nothing ruins my day')."
+    },
+    {
+      "text_id": "rw_neg_03",
+      "candidate_id": "bsky_cand_0020",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Dismissive negative opinion on a celebrity documentary."
+    },
+    {
+      "text_id": "rw_neg_04",
+      "candidate_id": "bsky_cand_0034",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Tech/AI complaint ('really shitty personality')."
+    },
+    {
+      "text_id": "rw_neg_05",
+      "candidate_id": "bsky_cand_0057",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Explicit everyday anger at smartphone autocorrect."
+    },
+    {
+      "text_id": "rw_neg_06",
+      "candidate_id": "bsky_cand_0915",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Clear consumer complaint about unwanted Cash App notifications."
+    },
+    {
+      "text_id": "rw_neg_07",
+      "candidate_id": "bsky_cand_0071",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Critical political/media complaint ('most boring and predictable')."
+    },
+    {
+      "text_id": "rw_neg_08",
+      "candidate_id": "bsky_cand_0077",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Academic frustration ('painful watching')."
+    },
+    {
+      "text_id": "rw_neg_09",
+      "candidate_id": "bsky_cand_0085",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Gaming complaint about broken PvP loot economy."
+    },
+    {
+      "text_id": "rw_neg_10",
+      "candidate_id": "bsky_cand_0116",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Blunt sports criticism ('massive loser')."
+    },
+    {
+      "text_id": "rw_neg_11",
+      "candidate_id": "bsky_cand_0140",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Direct blunt dislike ('hate innovation', 'new shit sucks')."
+    },
+    {
+      "text_id": "rw_neg_12",
+      "candidate_id": "bsky_cand_0142",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Sports coaching disappointment ('how low we've fallen')."
+    },
+    {
+      "text_id": "rw_neg_13",
+      "candidate_id": "bsky_cand_0146",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Workplace IT email reply-all annoyance."
+    },
+    {
+      "text_id": "rw_neg_14",
+      "candidate_id": "bsky_cand_0176",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Critical rebuke ('not ok', 'get it together')."
+    },
+    {
+      "text_id": "rw_neg_15",
+      "candidate_id": "bsky_cand_0179",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Blunt concise political accusation."
+    },
+    {
+      "text_id": "rw_neg_16",
+      "candidate_id": "bsky_cand_0182",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Critical social commentary comparing public figure to bitter parents."
+    },
+    {
+      "text_id": "rw_neg_17",
+      "candidate_id": "bsky_cand_0192",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Clear baseball fan frustration."
+    },
+    {
+      "text_id": "rw_neg_18",
+      "candidate_id": "bsky_cand_0251",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Direct anger at car-centric urban infrastructure."
+    },
+    {
+      "text_id": "rw_neg_19",
+      "candidate_id": "bsky_cand_0252",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Clear media complaint ('remaster ... sucks so bad')."
+    },
+    {
+      "text_id": "rw_neg_20",
+      "candidate_id": "bsky_cand_0269",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Blunt negative baseball opinion."
+    },
+    {
+      "text_id": "rw_neg_21",
+      "candidate_id": "bsky_cand_0292",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Explicit irritation ('driving me up a wall')."
+    },
+    {
+      "text_id": "rw_neg_22",
+      "candidate_id": "bsky_cand_0313",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Everyday weather complaint before a run."
+    },
+    {
+      "text_id": "rw_neg_23",
+      "candidate_id": "bsky_cand_0334",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Frustrated financial complaint about making ends meet."
+    },
+    {
+      "text_id": "rw_neg_24",
+      "candidate_id": "bsky_cand_0349",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Dissatisfaction with lack of neighborhood parks and walkable spaces."
+    },
+    {
+      "text_id": "rw_neg_25",
+      "candidate_id": "bsky_cand_0359",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Strong bureaucratic frustration ('this fucking sucks')."
+    },
+    {
+      "text_id": "rw_neg_26",
+      "candidate_id": "bsky_cand_0393",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Consumer anger ('got so mad') over anime retailer shutdown."
+    },
+    {
+      "text_id": "rw_neg_27",
+      "candidate_id": "bsky_cand_0425",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Clear YouTube pet peeve / dissatisfaction."
+    },
+    {
+      "text_id": "rw_neg_28",
+      "candidate_id": "bsky_cand_0432",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Complaint condemning AI-generated video slop."
+    },
+    {
+      "text_id": "rw_neg_29",
+      "candidate_id": "bsky_cand_0433",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Frustration over long wait for an anime season."
+    },
+    {
+      "text_id": "rw_neg_30",
+      "candidate_id": "bsky_cand_1014",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Clear consumer complaint against CNN paywall ('completely useless now')."
+    },
+    {
+      "text_id": "rw_neg_31",
+      "candidate_id": "bsky_cand_0472",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Criticism of poor corporate cybersecurity."
+    },
+    {
+      "text_id": "rw_neg_32",
+      "candidate_id": "bsky_cand_0480",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Irritated complaint about unnecessary corporate year-in-review spam."
+    },
+    {
+      "text_id": "rw_neg_33",
+      "candidate_id": "bsky_cand_0483",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Direct annoyance at political slogan ('is so annoying')."
+    },
+    {
+      "text_id": "rw_neg_34",
+      "candidate_id": "bsky_cand_0493",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Criticism of Ferrari F1 ('nightmare workplace')."
+    },
+    {
+      "text_id": "rw_neg_35",
+      "candidate_id": "bsky_cand_0514",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Everyday physical complaint ('Migraine hangovers suck')."
+    },
+    {
+      "text_id": "rw_neg_36",
+      "candidate_id": "bsky_cand_0554",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Strong discomfort complaint ('so fucking bad')."
+    },
+    {
+      "text_id": "rw_neg_37",
+      "candidate_id": "bsky_cand_0581",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Concise tech complaint criticizing Microsoft quality control."
+    },
+    {
+      "text_id": "rw_neg_38",
+      "candidate_id": "bsky_cand_0604",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Media landscape criticism ('earth shattering stupidity')."
+    },
+    {
+      "text_id": "rw_neg_39",
+      "candidate_id": "bsky_cand_0609",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Annoyed rejection of phone screen-time alerts ('no one asked')."
+    },
+    {
+      "text_id": "rw_neg_40",
+      "candidate_id": "bsky_cand_0619",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Frustrated disbelief over a government disability meeting."
+    },
+    {
+      "text_id": "rw_neg_41",
+      "candidate_id": "bsky_cand_0621",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Blunt, concise negative day complaint ('fucking terrible day')."
+    },
+    {
+      "text_id": "rw_neg_42",
+      "candidate_id": "bsky_cand_0668",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Clear annoyance at receiving an AI bot reply."
+    },
+    {
+      "text_id": "rw_neg_43",
+      "candidate_id": "bsky_cand_0713",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Angry consumer complaint about $200 concert ticket prices."
+    },
+    {
+      "text_id": "rw_neg_44",
+      "candidate_id": "bsky_cand_0741",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Frustrated weather app complaint during rainy skies."
+    },
+    {
+      "text_id": "rw_neg_45",
+      "candidate_id": "bsky_cand_0770",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Angry complaint about DMV rejecting a custom license plate."
+    },
+    {
+      "text_id": "rw_neg_46",
+      "candidate_id": "bsky_cand_0796",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Direct UK political criticism ('utterly tiresome', 'Not a serious person')."
+    },
+    {
+      "text_id": "rw_neg_47",
+      "candidate_id": "bsky_cand_0806",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Frustrated self-complaint about forgetting lab work."
+    },
+    {
+      "text_id": "rw_neg_48",
+      "candidate_id": "bsky_cand_0825",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Direct book genre criticism ('so trashy????')."
+    },
+    {
+      "text_id": "rw_neg_49",
+      "candidate_id": "bsky_cand_0826",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Clear stationery complaint about fountain pen ink bleeding through paper."
+    },
+    {
+      "text_id": "rw_neg_50",
+      "candidate_id": "bsky_cand_0895",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Irritated complaint about pharmaceutical TV commercials."
+    }
   ],
   "backups": [
-    {"text_id": "te_pos_b01", "candidate_id": "te_cand_257", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Backup positive: positive sports remark."},
-    {"text_id": "te_pos_b02", "candidate_id": "te_cand_270", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Backup positive: hopeful celebrity sentiment."},
-    {"text_id": "te_pos_b03", "candidate_id": "te_cand_271", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Backup positive: positive NFL roster comment."},
-    {"text_id": "te_pos_b04", "candidate_id": "te_cand_272", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Backup positive: enthusiastic endorsement."},
-    {"text_id": "te_pos_b05", "candidate_id": "te_cand_274", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Backup positive: basketball appreciation."},
-    {"text_id": "te_pos_b06", "candidate_id": "te_cand_275", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Backup positive: uplifting documentary recommendation."},
-    {"text_id": "te_pos_b07", "candidate_id": "te_cand_276", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Backup positive: VR praise."},
-    {"text_id": "te_pos_b08", "candidate_id": "te_cand_277", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Backup positive: concise music praise."},
-    {"text_id": "te_pos_b09", "candidate_id": "te_cand_278", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Backup positive: college basketball praise."},
-    {"text_id": "te_pos_b10", "candidate_id": "te_cand_280", "dataset": "tweeteval", "gold": "positive", "label_source": "tweeteval_gold", "curation_note": "Backup positive: warm admiration for Pope Francis."},
-
-    {"text_id": "te_neg_b01", "candidate_id": "te_cand_103", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Backup negative: harsh political critique ('cowards')."},
-    {"text_id": "te_neg_b02", "candidate_id": "te_cand_107", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Backup negative: strong integrity criticism."},
-    {"text_id": "te_neg_b03", "candidate_id": "te_cand_119", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Backup negative: interpersonal irritation."},
-    {"text_id": "te_neg_b04", "candidate_id": "te_cand_120", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Backup negative: angry policy critique ('makes no sense')."},
-    {"text_id": "te_neg_b05", "candidate_id": "te_cand_121", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Backup negative: policy criticism of hostile immigration rules."},
-    {"text_id": "te_neg_b06", "candidate_id": "te_cand_127", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Backup negative: political outrage ('I'm appalled')."},
-    {"text_id": "te_neg_b07", "candidate_id": "te_cand_131", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Backup negative: condemnation of baseless attacks."},
-    {"text_id": "te_neg_b08", "candidate_id": "te_cand_133", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Backup negative: frustration over election misinformation."},
-    {"text_id": "te_neg_b09", "candidate_id": "te_cand_134", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Backup negative: insulting comparison."},
-    {"text_id": "te_neg_b10", "candidate_id": "te_cand_139", "dataset": "tweeteval", "gold": "negative", "label_source": "tweeteval_gold", "curation_note": "Backup negative: condemnation of dictatorship."},
-
-    {"text_id": "rw_pos_b01", "candidate_id": "bsky_cand_0680", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Backup positive: joyful return to writing fiction for pleasure."},
-    {"text_id": "rw_pos_b02", "candidate_id": "bsky_cand_0691", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Backup positive: positive early impression of Sonic 4."},
-    {"text_id": "rw_pos_b03", "candidate_id": "bsky_cand_0697", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Backup positive: cozy praise of heavy blankets ('top tier')."},
-    {"text_id": "rw_pos_b04", "candidate_id": "bsky_cand_0783", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Backup positive: upbeat day off learning Blender."},
-    {"text_id": "rw_pos_b05", "candidate_id": "bsky_cand_0804", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Backup positive: warm knitting bonding pun."},
-    {"text_id": "rw_pos_b06", "candidate_id": "bsky_cand_0862", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Backup positive: positive political impression ('feel pretty good')."},
-    {"text_id": "rw_pos_b07", "candidate_id": "bsky_cand_0865", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Backup positive: pleasant sunny baseball afternoon."},
-    {"text_id": "rw_pos_b08", "candidate_id": "bsky_cand_0913", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Backup positive: cheerful holiday gift update."},
-    {"text_id": "rw_pos_b09", "candidate_id": "bsky_cand_0954", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Backup positive: uplifting aphorism about forgiveness."},
-    {"text_id": "rw_pos_b10", "candidate_id": "bsky_cand_0975", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Backup positive: delighted reaction giggling at posts."},
-    {"text_id": "rw_pos_b11", "candidate_id": "bsky_cand_0981", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Backup positive: excited reaction opening advent ink gift."},
-    {"text_id": "rw_pos_b12", "candidate_id": "bsky_cand_1003", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Backup positive: excited cheer for first snow."},
-    {"text_id": "rw_pos_b13", "candidate_id": "bsky_cand_1055", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Backup positive: praise for game design craft."},
-    {"text_id": "rw_pos_b14", "candidate_id": "bsky_cand_1057", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Backup positive: pleased reflection on a productive morning."},
-    {"text_id": "rw_pos_b15", "candidate_id": "bsky_cand_1088", "dataset": "realworld", "gold": "positive", "label_source": "agent_preliminary", "curation_note": "Backup positive: proud reflection revisiting old writing."},
-
-    {"text_id": "rw_neg_b01", "candidate_id": "bsky_cand_0067", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Backup negative: dread about a week-long cruise ship trip."},
-    {"text_id": "rw_neg_b02", "candidate_id": "bsky_cand_0189", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Backup negative: gaming complaint ('bullshit gets in the way')."},
-    {"text_id": "rw_neg_b03", "candidate_id": "bsky_cand_0346", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Backup negative: political doublethink frustration."},
-    {"text_id": "rw_neg_b04", "candidate_id": "bsky_cand_0551", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Backup negative: sharp foreign policy criticism."},
-    {"text_id": "rw_neg_b05", "candidate_id": "bsky_cand_0561", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Backup negative: unimpressed annoyance ('not seeing the humor')."},
-    {"text_id": "rw_neg_b06", "candidate_id": "bsky_cand_0635", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Backup negative: blunt disapproval of negging."},
-    {"text_id": "rw_neg_b07", "candidate_id": "bsky_cand_0747", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Backup negative: business complaint about payment processors."},
-    {"text_id": "rw_neg_b08", "candidate_id": "bsky_cand_0820", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Backup negative: UK political criticism ('stop sulking')."},
-    {"text_id": "rw_neg_b09", "candidate_id": "bsky_cand_0842", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Backup negative: classic workplace meeting complaint."},
-    {"text_id": "rw_neg_b10", "candidate_id": "bsky_cand_0891", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Backup negative: healthcare website bureaucracy frustration."},
-    {"text_id": "rw_neg_b11", "candidate_id": "bsky_cand_0912", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Backup negative: pet peeve ('This world irks me.')."},
-    {"text_id": "rw_neg_b12", "candidate_id": "bsky_cand_0929", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Backup negative: political institution criticism ('fundamentally a bad idea')."},
-    {"text_id": "rw_neg_b13", "candidate_id": "bsky_cand_0961", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Backup negative: tech capitalism complaint ('sucks')."},
-    {"text_id": "rw_neg_b14", "candidate_id": "bsky_cand_1011", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Backup negative: corporate holiday PTO policy complaint."},
-    {"text_id": "rw_neg_b15", "candidate_id": "bsky_cand_1075", "dataset": "realworld", "gold": "negative", "label_source": "agent_preliminary", "curation_note": "Backup negative: everyday job annoyance ('i hate having a job')."}
+    {
+      "text_id": "te_pos_b01",
+      "candidate_id": "te_cand_257",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Backup positive: positive sports remark."
+    },
+    {
+      "text_id": "te_pos_b02",
+      "candidate_id": "te_cand_270",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Backup positive: hopeful celebrity sentiment."
+    },
+    {
+      "text_id": "te_pos_b03",
+      "candidate_id": "te_cand_271",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Backup positive: positive NFL roster comment."
+    },
+    {
+      "text_id": "te_pos_b04",
+      "candidate_id": "te_cand_272",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Backup positive: enthusiastic endorsement."
+    },
+    {
+      "text_id": "te_pos_b05",
+      "candidate_id": "te_cand_274",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Backup positive: basketball appreciation."
+    },
+    {
+      "text_id": "te_pos_b06",
+      "candidate_id": "te_cand_275",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Backup positive: uplifting documentary recommendation."
+    },
+    {
+      "text_id": "te_pos_b07",
+      "candidate_id": "te_cand_276",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Backup positive: VR praise."
+    },
+    {
+      "text_id": "te_pos_b08",
+      "candidate_id": "te_cand_277",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Backup positive: concise music praise."
+    },
+    {
+      "text_id": "te_pos_b09",
+      "candidate_id": "te_cand_278",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Backup positive: college basketball praise."
+    },
+    {
+      "text_id": "te_pos_b10",
+      "candidate_id": "te_cand_280",
+      "dataset": "tweeteval",
+      "gold": "positive",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Backup positive: warm admiration for Pope Francis."
+    },
+    {
+      "text_id": "te_neg_b01",
+      "candidate_id": "te_cand_103",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Backup negative: harsh political critique ('cowards')."
+    },
+    {
+      "text_id": "te_neg_b02",
+      "candidate_id": "te_cand_107",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Backup negative: strong integrity criticism."
+    },
+    {
+      "text_id": "te_neg_b03",
+      "candidate_id": "te_cand_119",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Backup negative: interpersonal irritation."
+    },
+    {
+      "text_id": "te_neg_b04",
+      "candidate_id": "te_cand_120",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Backup negative: angry policy critique ('makes no sense')."
+    },
+    {
+      "text_id": "te_neg_b05",
+      "candidate_id": "te_cand_121",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Backup negative: policy criticism of hostile immigration rules."
+    },
+    {
+      "text_id": "te_neg_b06",
+      "candidate_id": "te_cand_127",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Backup negative: political outrage ('I'm appalled')."
+    },
+    {
+      "text_id": "te_neg_b07",
+      "candidate_id": "te_cand_131",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Backup negative: condemnation of baseless attacks."
+    },
+    {
+      "text_id": "te_neg_b08",
+      "candidate_id": "te_cand_133",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Backup negative: frustration over election misinformation."
+    },
+    {
+      "text_id": "te_neg_b09",
+      "candidate_id": "te_cand_134",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Backup negative: insulting comparison."
+    },
+    {
+      "text_id": "te_neg_b10",
+      "candidate_id": "te_cand_139",
+      "dataset": "tweeteval",
+      "gold": "negative",
+      "label_source": "tweeteval_gold",
+      "curation_note": "Backup negative: condemnation of dictatorship."
+    },
+    {
+      "text_id": "rw_pos_b01",
+      "candidate_id": "bsky_cand_0680",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup positive: joyful return to writing fiction for pleasure."
+    },
+    {
+      "text_id": "rw_pos_b02",
+      "candidate_id": "bsky_cand_0691",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup positive: positive early impression of Sonic 4."
+    },
+    {
+      "text_id": "rw_pos_b03",
+      "candidate_id": "bsky_cand_0697",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup positive: cozy praise of heavy blankets ('top tier')."
+    },
+    {
+      "text_id": "rw_pos_b04",
+      "candidate_id": "bsky_cand_0783",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup positive: upbeat day off learning Blender."
+    },
+    {
+      "text_id": "rw_pos_b05",
+      "candidate_id": "bsky_cand_0804",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup positive: warm knitting bonding pun."
+    },
+    {
+      "text_id": "rw_pos_b06",
+      "candidate_id": "bsky_cand_0862",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup positive: positive political impression ('feel pretty good')."
+    },
+    {
+      "text_id": "rw_pos_b07",
+      "candidate_id": "bsky_cand_0865",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup positive: pleasant sunny baseball afternoon."
+    },
+    {
+      "text_id": "rw_pos_b08",
+      "candidate_id": "bsky_cand_0913",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup positive: cheerful holiday gift update."
+    },
+    {
+      "text_id": "rw_pos_b09",
+      "candidate_id": "bsky_cand_0954",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup positive: uplifting aphorism about forgiveness."
+    },
+    {
+      "text_id": "rw_pos_b10",
+      "candidate_id": "bsky_cand_0975",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup positive: delighted reaction giggling at posts."
+    },
+    {
+      "text_id": "rw_pos_b11",
+      "candidate_id": "bsky_cand_0981",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup positive: excited reaction opening advent ink gift."
+    },
+    {
+      "text_id": "rw_pos_b12",
+      "candidate_id": "bsky_cand_1003",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup positive: excited cheer for first snow."
+    },
+    {
+      "text_id": "rw_pos_b13",
+      "candidate_id": "bsky_cand_1055",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup positive: praise for game design craft."
+    },
+    {
+      "text_id": "rw_pos_b14",
+      "candidate_id": "bsky_cand_1057",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup positive: pleased reflection on a productive morning."
+    },
+    {
+      "text_id": "rw_pos_b15",
+      "candidate_id": "bsky_cand_1088",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup positive: proud reflection revisiting old writing."
+    },
+    {
+      "text_id": "rw_neg_b01",
+      "candidate_id": "bsky_cand_0067",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup negative: dread about a week-long cruise ship trip."
+    },
+    {
+      "text_id": "rw_neg_b02",
+      "candidate_id": "bsky_cand_0189",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup negative: gaming complaint ('bullshit gets in the way')."
+    },
+    {
+      "text_id": "rw_neg_b03",
+      "candidate_id": "bsky_cand_0346",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup negative: political doublethink frustration."
+    },
+    {
+      "text_id": "rw_neg_b04",
+      "candidate_id": "bsky_cand_0551",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup negative: sharp foreign policy criticism."
+    },
+    {
+      "text_id": "rw_neg_b05",
+      "candidate_id": "bsky_cand_0561",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup negative: unimpressed annoyance ('not seeing the humor')."
+    },
+    {
+      "text_id": "rw_neg_b06",
+      "candidate_id": "bsky_cand_0635",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup negative: blunt disapproval of negging."
+    },
+    {
+      "text_id": "rw_neg_b07",
+      "candidate_id": "bsky_cand_0747",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup negative: business complaint about payment processors."
+    },
+    {
+      "text_id": "rw_neg_b08",
+      "candidate_id": "bsky_cand_0820",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup negative: UK political criticism ('stop sulking')."
+    },
+    {
+      "text_id": "rw_neg_b09",
+      "candidate_id": "bsky_cand_0842",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup negative: classic workplace meeting complaint."
+    },
+    {
+      "text_id": "rw_neg_b10",
+      "candidate_id": "bsky_cand_0891",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup negative: healthcare website bureaucracy frustration."
+    },
+    {
+      "text_id": "rw_neg_b11",
+      "candidate_id": "bsky_cand_0912",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup negative: pet peeve ('This world irks me.')."
+    },
+    {
+      "text_id": "rw_neg_b12",
+      "candidate_id": "bsky_cand_0929",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup negative: political institution criticism ('fundamentally a bad idea')."
+    },
+    {
+      "text_id": "rw_neg_b13",
+      "candidate_id": "bsky_cand_0961",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup negative: tech capitalism complaint ('sucks')."
+    },
+    {
+      "text_id": "rw_neg_b14",
+      "candidate_id": "bsky_cand_1011",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup negative: corporate holiday PTO policy complaint."
+    },
+    {
+      "text_id": "rw_neg_b15",
+      "candidate_id": "bsky_cand_1075",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Backup negative: everyday job annoyance ('i hate having a job')."
+    },
+    {
+      "text_id": "rw_neg_b16",
+      "candidate_id": "bsky_cand_1170",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Supplemental backup negative: direct irritation at clingy people."
+    },
+    {
+      "text_id": "rw_neg_b17",
+      "candidate_id": "bsky_cand_1206",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Supplemental backup negative: sharp criticism of online training modules."
+    },
+    {
+      "text_id": "rw_neg_b18",
+      "candidate_id": "bsky_cand_1253",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Supplemental backup negative: clear holiday season burnout/annoyance."
+    },
+    {
+      "text_id": "rw_neg_b19",
+      "candidate_id": "bsky_cand_1273",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Supplemental backup negative: frustration over a day of terrible decisions."
+    },
+    {
+      "text_id": "rw_neg_b20",
+      "candidate_id": "bsky_cand_1292",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Supplemental backup negative: direct annoyance at being sick."
+    },
+    {
+      "text_id": "rw_neg_b21",
+      "candidate_id": "bsky_cand_1329",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Supplemental backup negative: workplace complaint about awful new parent company."
+    },
+    {
+      "text_id": "rw_neg_b22",
+      "candidate_id": "bsky_cand_1338",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Supplemental backup negative: appliance frustration with sewing machine."
+    },
+    {
+      "text_id": "rw_neg_b23",
+      "candidate_id": "bsky_cand_1362",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Supplemental backup negative: consumer complaint about terrible gym wifi/reception."
+    },
+    {
+      "text_id": "rw_neg_b24",
+      "candidate_id": "bsky_cand_1372",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Supplemental backup negative: everyday annoyance over lacking USB-C in van."
+    },
+    {
+      "text_id": "rw_neg_b25",
+      "candidate_id": "bsky_cand_1405",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Supplemental backup negative: workplace discouragement as a book publisher."
+    },
+    {
+      "text_id": "rw_neg_b26",
+      "candidate_id": "bsky_cand_1407",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Supplemental backup negative: annoyance at electric company sticker."
+    },
+    {
+      "text_id": "rw_neg_b27",
+      "candidate_id": "bsky_cand_1443",
+      "dataset": "realworld",
+      "gold": "negative",
+      "label_source": "agent_preliminary",
+      "curation_note": "Supplemental backup negative: blunt hostility toward LinkedIn profile-view spam."
+    },
+    {
+      "text_id": "rw_pos_b16",
+      "candidate_id": "bsky_cand_1154",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Supplemental backup positive: excitement about teaching a free writing class."
+    },
+    {
+      "text_id": "rw_pos_b17",
+      "candidate_id": "bsky_cand_1294",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Supplemental backup positive: everyday delight over homemade iced green tea."
+    },
+    {
+      "text_id": "rw_pos_b18",
+      "candidate_id": "bsky_cand_1321",
+      "dataset": "realworld",
+      "gold": "positive",
+      "label_source": "agent_preliminary",
+      "curation_note": "Supplemental backup positive: warm gratitude for kind and fun words."
+    }
   ],
   "exclusion_summary": {
     "tweeteval": "Remaining 160 of 280 filtered TweetEval candidates were excluded during manual screening for being neutral news headlines, sarcastic/ironic, garbled fragments, containing emoticons/hashtags/slurs/spam, or duplicating topics.",
-    "bluesky": "Remaining 970 of 1,100 filtered Bluesky candidates were excluded during manual screening for being neutral/conversational, viral 'MultiPail/bucket' meme repeats, jokes/sarcasm, NSFW/adult posts, non-English snippets, context-dependent fandom references, or pure grief/depression rather than complaint/dissatisfaction."
+    "bluesky": "Remaining 1,305 of 1,450 filtered Bluesky candidates were excluded during manual screening (before running any model) for being neutral/conversational, viral 'MultiPail/bucket' meme repeats, jokes/sarcasm, NSFW/adult posts, non-English snippets, context-dependent fandom references, or pure grief/depression rather than complaint/dissatisfaction. 130 posts (100 primary + 30 backup) formed round-1 blind annotation (yielding 55 agreed positive, 47 agreed negative); 15 additional blind supplemental backup posts (ann_131..ann_145) were appended prior to running any model to reach >=50 agreed items per polarity."
   }
 }

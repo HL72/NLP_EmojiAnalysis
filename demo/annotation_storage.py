@@ -1,10 +1,10 @@
 """Bluesky dual-annotation storage, member slicing, merging, and GitHub sync.
 
-Member assignment across the 130-row blind Bluesky sheet (`data/annotation_sheet.csv`):
-- Member A: rows 1–130 (130 sentences) -> `annotator_1`
+Member assignment across the 145-row blind Bluesky sheet (`data/annotation_sheet.csv`):
+- Member A: rows 1–145 (145 sentences, incl. 15 supplemental) -> `annotator_1`
 - Member B: rows 1–20  (20 sentences)  -> `annotator_2`
 - Member C: rows 21–40 (20 sentences)  -> `annotator_2`
-- Member D: rows 41–130 (90 sentences) -> `annotator_2`
+- Member D: rows 41–145 (105 sentences, incl. 15 supplemental) -> `annotator_2`
 
 Each member writes to their own isolated CSV (`data/annotations/member_<X>.csv`) so
 concurrent submissions never overwrite each other and blind annotation is preserved.
@@ -99,8 +99,8 @@ MEMBERS: dict[str, MemberAssignment] = {
         display_name="組員 A",
         slot="annotator_1",
         start_idx=0,
-        end_idx=130,
-        summary="整份 Bluesky（第 1–130 則，共 130 則）",
+        end_idx=145,
+        summary="整份 Bluesky（第 1–145 則，共 145 則；含 15 則補標）",
     ),
     "B": MemberAssignment(
         member_id="B",
@@ -123,8 +123,8 @@ MEMBERS: dict[str, MemberAssignment] = {
         display_name="組員 D",
         slot="annotator_2",
         start_idx=40,
-        end_idx=130,
-        summary="分工段落 3（第 41–130 則，共 90 則）",
+        end_idx=145,
+        summary="分工段落 3（第 41–145 則，共 105 則；含 15 則補標）",
     ),
 }
 
@@ -302,7 +302,7 @@ def normalize_note(value: Any) -> str:
 
 
 def load_base_sheet(local_path: Path = ANNOTATION_SHEET_PATH) -> pd.DataFrame:
-    """Load the 130-row Bluesky annotation sheet from disk."""
+    """Load the blind Bluesky annotation sheet from disk."""
     if not local_path.exists():
         raise FileNotFoundError(
             f"找不到 Bluesky 標註表 `{local_path}`。請先執行 `python src/build_selected_texts.py`。"
@@ -463,7 +463,7 @@ def merge_annotations_into_sheet(
     base_sheet: pd.DataFrame,
     all_member_records: dict[str, dict[str, dict[str, str]]],
 ) -> pd.DataFrame:
-    """Merge A (annotator_1) and B/C/D (annotator_2) into canonical 130-row annotation_sheet.csv."""
+    """Merge A (annotator_1) and B/C/D (annotator_2) into canonical annotation_sheet.csv."""
     merged = base_sheet[SHEET_COLUMNS].copy().reset_index(drop=True)
 
     # Start with existing values only for members that do not yet have any saved records

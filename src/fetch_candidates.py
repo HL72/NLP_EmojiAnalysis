@@ -171,9 +171,15 @@ def discover_public_bsky_feeds(session: requests.Session, limit: int = 180) -> l
 
 
 def fetch_bluesky_candidates(target_count: int = 1100, preserve_existing: bool = True) -> pd.DataFrame:
-    """Fetch anonymized standalone English public posts from Bluesky feeds."""
-    candidates: list[dict[str, Any]] = []
+    """Fetch anonymized standalone English public posts from Bluesky feeds.
+
+    When preserve_existing=True, existing rows keep their exact original `candidate_id`
+    and order; only newly fetched candidates are shuffled and appended with subsequent IDs.
+    """
+    existing_candidates: list[dict[str, Any]] = []
+    new_candidates: list[dict[str, Any]] = []
     seen_texts: set[str] = set()
+    next_id_num = 1
 
     if preserve_existing and config.BLUESKY_CANDIDATES_PATH.exists():
         old_df = pd.read_csv(config.BLUESKY_CANDIDATES_PATH, encoding="utf-8")
@@ -182,17 +188,11 @@ def fetch_bluesky_candidates(target_count: int = 1100, preserve_existing: bool =
             key = text.lower()
             if key in seen_texts:
                 continue
-            passed, _ = passes_common_filter(
-                text,
-                min_words=config.MIN_WORDS,
-                max_words=config.MAX_WORDS,
-                allow_hashtags=False,
-            )
-            if not passed:
-                continue
+            cid = str(row["candidate_id"])
             seen_texts.add(key)
-            candidates.append(
+            existing_candidates.append(
                 {
+                    "candidate_id": cid,
                     "dataset": "realworld",
                     "source_platform": "bluesky",
                     "year_month": str(row.get("year_month", "2026-12")),
@@ -200,98 +200,114 @@ def fetch_bluesky_candidates(target_count: int = 1100, preserve_existing: bool =
                     "text": text,
                 }
             )
-        print(f"[Bluesky] Preserved {len(candidates)} existing clean candidates.")
+            if cid.startswith("bsky_cand_"):
+                try:
+                    next_id_num = max(next_id_num, int(cid.split("_")[-1]) + 1)
+                except ValueError:
+                    pass
+        print(f"[Bluesky] Preserved {len(existing_candidates)} existing candidates (next_id={next_id_num}).")
 
-    session = requests.Session()
-    feeds = discover_public_bsky_feeds(session, limit=200)
-    print(f"[Bluesky] Querying up to {len(feeds)} public feeds toward target={target_count}...")
+    def total_count() -> int:
+        return len(existing_candidates) + len(new_candidates)
 
-    for feed_idx, feed_uri in enumerate(feeds, start=1):
-        if len(candidates) >= target_count:
-            break
-        cursor = None
-        for _page in range(5):
-            if len(candidates) >= target_count:
+    if total_count() < target_count:
+        session = requests.Session()
+        feeds = discover_public_bsky_feeds(session, limit=200)
+        print(f"[Bluesky] Querying up to {len(feeds)} public feeds toward target={target_count}...")
+
+        for feed_idx, feed_uri in enumerate(feeds, start=1):
+            if total_count() >= target_count:
                 break
-            params: dict[str, Any] = {"feed": feed_uri, "limit": 100}
-            if cursor:
-                params["cursor"] = cursor
-            try:
-                resp = session.get(
-                    f"{BSKY_PUBLIC_API}/app.bsky.feed.getFeed",
-                    params=params,
-                    headers=HEADERS,
-                    timeout=12,
-                )
-            except requests.RequestException:
-                break
-            if resp.status_code != 200:
-                break
-            data = resp.json()
-            items = data.get("feed", [])
-            if not items:
-                break
-
-            for entry in items:
-                post = entry.get("post", {})
-                if post.get("labels"):
-                    continue
-                record = post.get("record", {})
-                if record.get("reply") is not None:
-                    continue
-                if record.get("embed") is not None:
-                    continue
-                if record.get("facets"):
-                    continue
-                langs = record.get("langs") or []
-                if langs and not any(str(l).lower().startswith("en") for l in langs):
-                    continue
-
-                raw_text = record.get("text", "")
-                text = normalize_whitespace(raw_text)
-                passed, _ = passes_common_filter(
-                    text,
-                    min_words=config.MIN_WORDS,
-                    max_words=config.MAX_WORDS,
-                    allow_hashtags=False,
-                )
-                if not passed:
-                    continue
-
-                key = text.lower()
-                if key in seen_texts:
-                    continue
-                seen_texts.add(key)
-
-                created_at = str(record.get("createdAt", ""))
-                year_month = created_at[:7] if len(created_at) >= 7 else "unknown"
-
-                candidates.append(
-                    {
-                        "dataset": "realworld",
-                        "source_platform": "bluesky",
-                        "year_month": year_month,
-                        "word_count": word_count(text),
-                        "text": text,
-                    }
-                )
-                if len(candidates) >= target_count:
+            cursor = None
+            for _page in range(5):
+                if total_count() >= target_count:
+                    break
+                params: dict[str, Any] = {"feed": feed_uri, "limit": 100}
+                if cursor:
+                    params["cursor"] = cursor
+                try:
+                    resp = session.get(
+                        f"{BSKY_PUBLIC_API}/app.bsky.feed.getFeed",
+                        params=params,
+                        headers=HEADERS,
+                        timeout=12,
+                    )
+                except requests.RequestException:
+                    break
+                if resp.status_code != 200:
+                    break
+                data = resp.json()
+                items = data.get("feed", [])
+                if not items:
                     break
 
-            cursor = data.get("cursor")
-            if not cursor:
-                break
-            time.sleep(0.05)
+                for entry in items:
+                    post = entry.get("post", {})
+                    if post.get("labels"):
+                        continue
+                    record = post.get("record", {})
+                    if record.get("reply") is not None:
+                        continue
+                    if record.get("embed") is not None:
+                        continue
+                    if record.get("facets"):
+                        continue
+                    langs = record.get("langs") or []
+                    if langs and not any(str(l).lower().startswith("en") for l in langs):
+                        continue
 
-        if feed_idx % 25 == 0:
-            print(f"[Bluesky] Progress: {feed_idx}/{len(feeds)} feeds -> {len(candidates)} candidates", flush=True)
+                    raw_text = record.get("text", "")
+                    text = normalize_whitespace(raw_text)
+                    passed, _ = passes_common_filter(
+                        text,
+                        min_words=config.MIN_WORDS,
+                        max_words=config.MAX_WORDS,
+                        allow_hashtags=False,
+                    )
+                    if not passed:
+                        continue
 
-    print(f"[Bluesky] Collected {len(candidates)} total filtered standalone English candidates.")
+                    key = text.lower()
+                    if key in seen_texts:
+                        continue
+                    seen_texts.add(key)
+
+                    created_at = str(record.get("createdAt", ""))
+                    year_month = created_at[:7] if len(created_at) >= 7 else "unknown"
+
+                    new_candidates.append(
+                        {
+                            "dataset": "realworld",
+                            "source_platform": "bluesky",
+                            "year_month": year_month,
+                            "word_count": word_count(text),
+                            "text": text,
+                        }
+                    )
+                    if total_count() >= target_count:
+                        break
+
+                cursor = data.get("cursor")
+                if not cursor:
+                    break
+                time.sleep(0.05)
+
+            if feed_idx % 25 == 0:
+                print(
+                    f"[Bluesky] Progress: {feed_idx}/{len(feeds)} feeds -> {total_count()} candidates",
+                    flush=True,
+                )
+
     rng = random.Random(config.RANDOM_SEED)
-    rng.shuffle(candidates)
+    rng.shuffle(new_candidates)
+    for offset, item in enumerate(new_candidates):
+        item["candidate_id"] = f"bsky_cand_{next_id_num + offset:04d}"
 
-    for i, item in enumerate(candidates, start=1):
-        item["candidate_id"] = f"bsky_cand_{i:04d}"
+    candidates = existing_candidates + new_candidates
+    print(
+        f"[Bluesky] Collected {len(new_candidates)} new candidates "
+        f"(total={len(candidates)} filtered standalone English candidates)."
+    )
 
     cols = [
         "candidate_id",

@@ -69,6 +69,17 @@ def build_report() -> None:
     n_te = int((wide["dataset"] == "tweeteval").sum())
     n_rw = int((wide["dataset"] == "realworld").sum())
     n_cell = n_te // 2
+    n_bsky_candidates = (
+        int(len(pd.read_csv(config.BLUESKY_CANDIDATES_PATH, encoding="utf-8")))
+        if config.BLUESKY_CANDIDATES_PATH.exists()
+        else 1100
+    )
+    n_ann_sheet = (
+        int(len(pd.read_csv(config.ANNOTATION_SHEET_PATH, encoding="utf-8-sig")))
+        if config.ANNOTATION_SHEET_PATH.exists()
+        else n_rw
+    )
+    n_bsky_backups = max(0, n_ann_sheet - n_rw)
 
     base_all = get_row(metrics, "Baseline", "overall", "original_accuracy")
     base_te = get_row(metrics, "Baseline", "tweeteval", "original_accuracy")
@@ -132,26 +143,27 @@ def build_report() -> None:
             else ""
         )
         ann_status_sentence = (
-            f"Bluesky 貼文已完成兩位組員獨立盲測標註（共標註 {agreement['n_double_annotated']} 則，"
+            f"Bluesky 貼文已完成獨立雙人盲測標註（`annotator_1` 由 1 位組員完成全數標註、"
+            f"`annotator_2` 由 3 位組員分段完成，每則皆具 2 份獨立標註；共標註 {agreement['n_double_annotated']} 則，"
             f"三類 Cohen's kappa = {agreement['cohen_kappa']:.4f}{kappa_bin_str}，"
-            f"剔除不一致與 `exclude` 後取前正負各 {n_cell} 則具共識樣本，`label_source = dual_human_verified`）。"
+            f"剔除不一致與 `exclude` 後依既定順序取正負各 {n_cell} 則具共識樣本，`label_source = dual_human_verified`）。"
         )
         header_note = (
             f"本實驗不訓練或微調任何模型；所有數字、表格與圖表皆由腳本自 `results/` 自動生成"
-            f"（TweetEval 沿用 `tweeteval_gold`，Bluesky 已完成雙人盲測驗證，kappa = {agreement['cohen_kappa']:.4f}）。"
+            f"（TweetEval 沿用 `tweeteval_gold`，Bluesky 已完成獨立雙人盲測驗證，n={agreement['n_double_annotated']}，三類 kappa = {agreement['cohen_kappa']:.4f}）。"
         )
-        limitation_ann = "Bluesky 雖已完成雙人獨立標註，仍受兩位標註者主觀判斷與候選池篩選範圍影響。"
+        limitation_ann = "Bluesky 雖已完成獨立雙人盲測標註（其中 `annotator_2` 由三位組員分段合標），仍受標註者主觀判斷與候選池篩選範圍影響。"
     else:
         ann_status_sentence = (
             "目前 Bluesky 貼文之 gold polarity 屬初步標註（`label_source = agent_preliminary`），"
-            "已產出僅含 Bluesky 130 則之盲測 `data/annotation_sheet.csv`（隱藏極性、隨機打亂），"
-            "待兩位組員獨立標註完成並重跑 `python run_all.py` 後，將自動計算 Cohen's kappa 並篩選具共識之 100 則更新報告。"
+            f"已產出僅含 Bluesky {n_ann_sheet} 則之盲測 `data/annotation_sheet.csv`（隱藏極性、隨機打亂），"
+            f"待雙人獨立標註完成並重跑 `python run_all.py` 後，將自動計算 Cohen's kappa 並篩選具共識之 {n_rw} 則更新報告。"
         )
         header_note = (
             "本實驗不訓練或微調任何模型；所有數字、表格與圖表皆由腳本自 `results/` 自動生成"
             "（目前 Bluesky 貼文標註為 `agent_preliminary`，本報告屬**初步結果**，待組員填妥 `data/annotation_sheet.csv` 後重跑 `python run_all.py`）。"
         )
-        limitation_ann = "Bluesky 100 則目前採初步標註，尚未完成兩位組員獨立盲測標註與 Cohen's kappa 驗證。"
+        limitation_ann = f"Bluesky {n_rw} 則目前採初步標註，尚未完成雙人獨立盲測標註與 Cohen's kappa 驗證。"
 
     c1 = case_data["tweeteval_top_shifted"][0]
     c2 = case_data["tweeteval_top_shifted"][1]
@@ -181,7 +193,7 @@ def build_report() -> None:
         f"為提升統計檢定力並縮窄信賴區間，本研究將樣本規模擴充至核心 **{n_total} 則**英文短文（5–25 字，2 資料集 × 2 極性 × {n_cell} 則），每則延伸為 3 個實驗版本，共 **{n_cases} 筆**測試案例。所有選樣與定案皆於執行模型前完成，絕不使用模型輸出挑選文本。",
         "",
         f"1. **TweetEval（{n_te} 則；正 {n_cell}／負 {n_cell}）**：取自 Hugging Face `cardiffnlp/tweet_eval`（`sentiment` 子集 `test` split，revision `b3a375ba`），依 metadata 讀取類別並僅取正負極性。經第 4.3 節程式過濾後，以 `seed=42` 抽出 280 則候選池，逐則排除新聞標題、諷刺、語意不清與重複主題，保留 {n_te} 則＋20 則候補，直接沿用原基準標註（`label_source = tweeteval_gold`）。",
-        f"2. **真實社群貼文（{n_rw} 則；正 {n_cell}／負 {n_cell}）**：經委託人同意由無須登入之公開 **Bluesky** feed API（`source_platform = bluesky`）蒐集 1,100 則獨立純文字英文候選，篩選 100 則主樣本＋30 則候補（共 130 則），僅保存純文字、平台、年月與匿名編號，不含帳號、連結或姓名。負向貼文以抱怨、批評與不滿為主，避免純悲傷哀悼。" + ann_status_sentence,
+        f"2. **真實社群貼文（{n_rw} 則；正 {n_cell}／負 {n_cell}）**：經委託人同意由無須登入之公開 **Bluesky** feed API（`source_platform = bluesky`）蒐集 {n_bsky_candidates:,} 則獨立純文字英文候選，篩選 {n_rw} 則主樣本＋{n_bsky_backups} 則候補（共 {n_ann_sheet} 則送交盲測標註），僅保存純文字、平台、年月與匿名編號，不含帳號、連結或姓名。負向貼文以抱怨、批評與不滿為主，避免純悲傷哀悼。" + ann_status_sentence,
         "",
         "兩資料集皆套用一致篩選標準：排除既有 emoji、文字表情、@帳號（含 `@user`）、連結（含 `http`）、hashtag、HTML 實體與截斷句，確保無須上下文即可判斷情緒。",
         "",
@@ -256,7 +268,7 @@ def build_report() -> None:
         "## 7. 假設與偏離",
         "",
         f"- **樣本規模擴充（post-pilot）**：原規格核心為每資料集 20 則（總計 40 則／120 筆案例），完成初版驗證後依委託人要求擴充為每資料集 {n_te} 則（總計 {n_total} 則／{n_cases} 筆案例）以提升統計精確度；擴充選樣嚴格於不執行模型前提下完成。",
-        "- **真實貼文來源與標註分工**：不爬取 Twitter/X，經委託人同意採用公開 **Bluesky** feed API（如實標示 `bluesky`）；TweetEval 依第 4.4 節沿用 `tweeteval_gold`，人工雙標僅針對 Bluesky 130 則盲測表（`data/annotation_sheet.csv`，含 30 則候補與 `exclude` 選項）。",
+        f"- **真實貼文來源與標註分工**：不爬取 Twitter/X，經委託人同意採用公開 **Bluesky** feed API（如實標示 `bluesky`）；TweetEval 依第 4.4 節沿用 `tweeteval_gold`，人工雙標僅針對 Bluesky {n_ann_sheet} 則盲測表（`data/annotation_sheet.csv`，含 {n_bsky_backups} 則候補與 `exclude` 選項；首輪 130 則得 55 正／47 負一致，故於未執行模型前自候選池補抽 {max(0, n_ann_sheet - 130)} 則盲測補標以補足正負各 {n_cell} 則）。",
         "- **Emoji 與選配延伸**：嚴格僅採 `😄`（U+1F604）與 `😠`（U+1F620）；選配延伸未併入核心案例。",
         "- **額外自動品質過濾**：程式過濾階段額外排除 `#`、HTML 實體、句尾省略號截斷與帶審核標籤貼文（皆於跑模型前套用）。",
         "",
